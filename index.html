@@ -292,6 +292,34 @@
       .vis-extra{ flex:1; min-width:200px; }
       .vis-extra textarea{ margin-top:7px; }
       .vis-extra .hint{ color:var(--muted); font-size:.8rem; }
+      /* ===== طبقة الموشن جرافيك داخل المشهد ===== */
+      .st-motion{ position:absolute; inset:0; pointer-events:none; overflow:hidden; }
+      .m-notebook{ position:absolute; left:50%; bottom:9%; transform:translateX(-50%); width:56%; height:19%; }
+      .m-page{ position:absolute; inset:0; background:linear-gradient(90deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 48%, rgba(0,0,0,.18) 50%, rgba(255,255,255,.05) 52%, rgba(255,255,255,.16)); border:2px solid var(--st-accent); border-radius:8px; }
+      .m-line{ position:absolute; top:44%; inset-inline-start:12%; height:.28em; background:var(--st-accent); border-radius:99px; width:0; box-shadow:0 0 12px var(--st-accent); }
+      .m-pencil{ position:absolute; top:26%; width:1.5em; height:.42em; background:var(--st-accent); border-radius:99px; transform:rotate(-24deg); opacity:0; }
+      .m-float{ position:absolute; color:var(--st-accent); opacity:.85; line-height:0; }
+      .m-float svg{ width:2em; height:2em; }
+      .m-cal{ position:absolute; left:50%; bottom:10%; transform:translateX(-50%); width:52%; background:rgba(255,255,255,.08); border:2px solid var(--st-accent); border-radius:10px; padding:.4em .6em .55em; }
+      .m-cal-head{ text-align:center; font-weight:900; color:var(--st-accent); font-size:.95em; margin-bottom:.3em; }
+      .m-cal-grid{ display:grid; grid-template-columns:repeat(7,1fr); gap:.32em; }
+      .m-cal-grid i{ display:block; height:.62em; border-radius:3px; background:rgba(255,255,255,.22); }
+      .m-cal-grid i.sun{ background:var(--st-accent); box-shadow:0 0 0 .14em rgba(255,215,120,.35), 0 0 14px var(--st-accent); }
+      .m-bell{ position:absolute; top:-1.1em; inset-inline-end:-.4em; width:1.7em; height:1.7em; color:var(--st-accent); line-height:0; transform-origin:top center; }
+      .m-bell svg{ width:100%; height:100%; }
+      .m-star{ position:absolute; width:.34em; height:.34em; border-radius:50%; background:var(--st-accent); box-shadow:0 0 8px var(--st-accent); }
+      /* ===== شريط أيقونات أنماط الحركة ===== */
+      .motion-bar-wrap{ margin-top:12px; }
+      .motion-bar{ display:flex; gap:7px; flex-wrap:wrap; }
+      .motion-btn{ display:inline-flex; align-items:center; gap:6px; border:1px solid var(--line); background:var(--surface2); color:var(--muted); border-radius:99px; padding:6px 12px; font-family:inherit; font-weight:800; font-size:.8rem; cursor:pointer; }
+      .motion-btn svg{ width:15px; height:15px; }
+      .motion-btn.on{ background:var(--gold-soft); color:var(--ink); border-color:var(--gold); box-shadow:0 0 0 2px var(--gold-soft); }
+      /* ===== معاينة الستوريبورد قبل التطبيق ===== */
+      #sbPreview{ margin-top:14px; border:2px solid var(--gold); background:var(--gold-soft); border-radius:13px; padding:14px; }
+      #sbPreview h3{ font-size:1.02rem; font-weight:900; margin-bottom:4px; }
+      #sbPreview p{ margin:0 0 10px; font-size:.88rem; color:var(--muted); }
+      .sb-row{ display:grid; grid-template-columns:1fr 92px; gap:9px; align-items:end; background:var(--surface); border:1px solid var(--line); border-radius:10px; padding:9px 11px; margin-bottom:8px; }
+      .sb-row .sb-meta{ font-size:.75rem; color:var(--gold); font-weight:800; }
       /* ===== المشاركون ===== */
       .user-row{
         display:flex; align-items:center; gap:10px; flex-wrap:wrap; border:1px solid var(--line);
@@ -399,14 +427,16 @@
           </ol>
           <h3>٢) الصوت والمزامنة</h3>
           <ul>
-            <li>مصدر الصوت: ملف صوت ترفعه (MP3 وغيره)، أو <b>تسجيل مباشر من الميكروفون</b>، أو <b>صوت فيديو</b> ترفع ملفه فيُستخرج صوته.</li>
+            <li>مصدر الصوت: ملف صوت ترفعه بأي صيغة شائعة (MP3، WAV، M4A، OGG، AAC، FLAC، Opus)، أو <b>تسجيل مباشر من الميكروفون</b>، أو <b>صوت فيديو</b> ترفع ملفه فيُستخرج صوته. عند التصدير تُخلط مع التعليق موسيقى خلفية هادئة ومؤثرات (حفيف عند كل مشهد وجرس عند مشهد التقويم) بمستوى أدنى من صوت التعليق.</li>
             <li>يظهر الصوت موجةً صوتية؛ اضغط عليها للانتقال إلى أي موضع، وزر «ضبط مدد المشاهد على مدة الصوت» يوزّع مدد المشاهد لتناسب طول التعليق تماماً.</li>
             <li>التعليق الحي بصوت الجهاز يُسمَع أثناء المعاينة فقط ولا يدخل ملف الفيديو — أما ملف الصوت المرفق أو المسجّل فيُدمج فعلياً داخل الفيديو المُصدَّر.</li>
           </ul>
           <h3>٣) إنشاء فيديو من فكرة</h3>
           <ul>
             <li>اكتب الفكرة أو الصق نصاً، أو ارفع ملفاً نصياً أو برومبت جاهزاً أو صوراً، ثم «توليد البرومبت» و«إنشاء المشاهد».</li>
+            <li><b>برومبت ستوريبورد (SCENE 01…):</b> إن كان البرومبت فيه مشاهد مرقّمة بمدد زمنية، يحلّله الاستوديو محلياً — دون مفتاح ودون إنترنت — إلى مشاهد بعدد تلك الكتل فقط، بنصوصها العربية ومددها وأنماط حركتها، ويعرضها عليك للتعديل قبل التطبيق. نصّ البرومبت الخام لا يدخل أي مشهد أبداً، وأي فكرة أخرى تُبنى في ١٢ مشهداً كحد أقصى.</li>
             <li>إن أدخلت مفتاح Gemini (يُحفظ على جهازك فقط) تُولَّد المشاهد بذكاء؛ وبدونه يبني الاستوديو المشاهد محلياً من نصّك مباشرة.</li>
+            <li><b>أنماط الحركة:</b> تحت المعاينة شريط أيقونات (دفتر وقلم، أيقونات عائمة، تقويم وجرس، بطاقتان، أسطر حركية، نجوم، ظهور ناعم) — حدّد مشهداً من الشريط الزمني ثم اضغط أيقونة فيتغيّر نمط المشهد في المعاينة فوراً ويُطبَّق في التصدير، ويمكن تغييره أيضاً من قائمة «نمط حركة المشهد» داخل بطاقة كل مشهد.</li>
           </ul>
           <h3>٤) التصدير إلى MP4 احترافي (تركيبة احترافية)</h3>
           <p>«التركيبة الاحترافية» التي تنزّلها من قسم التصدير هي ملف الفيديو نفسه بصيغة HTML. تحويلها إلى MP4 يحتاج حاسوباً عليه Node.js (٢٢.١٩ فأحدث) وFFmpeg وأداة وكيل برمجة — أو أرسل التركيبة وملف الصوت إلى Muse فيعرضهما لك MP4. الأوامر:</p>
@@ -467,6 +497,10 @@
             </div>
             <div class="segments" id="segments"></div>
             <div class="stats" id="stats"></div>
+            <div class="motion-bar-wrap">
+              <span class="mini-label">نمط حركة المشهد المحدد — اضغط أي أيقونة فتتغيّر المعاينة فوراً ويُطبَّق النمط في التصدير</span>
+              <div class="motion-bar" id="motionBar"></div>
+            </div>
           </div>
 
           <div class="settings">
@@ -515,11 +549,11 @@
             <div class="field">
               <label>التعليق الصوتي — مصدر الصوت</label>
               <div class="add-row" style="margin:0 0 8px">
-                <button class="btn" type="button" id="pickAudioBtn">إرفاق ملف صوت (MP3…)</button>
+                <button class="btn" type="button" id="pickAudioBtn">إرفاق ملف صوت (MP3 / WAV / M4A…)</button>
                 <button class="btn" type="button" id="recBtn">تسجيل من الميكروفون</button>
                 <button class="btn" type="button" id="pickVideoBtn">الصوت من ملف فيديو</button>
               </div>
-              <input type="file" id="audioFile" accept="audio/*" class="hidden-file" />
+              <input type="file" id="audioFile" accept="audio/*,.mp3,.wav,.m4a,.ogg,.aac,.flac,.opus" class="hidden-file" />
               <input type="file" id="videoFile" accept="video/*" class="hidden-file" />
               <div class="hint" id="audioName">لم يُرفق أي صوت بعد — أرفق ملف صوت، أو سجّل صوتك، أو اختر فيديو لاستخراج صوته. الصوت المختار يُشغَّل مع المعاينة ويُدمج في الفيديو المُصدَّر.</div>
               <div class="status" id="recStatus"></div>
@@ -575,6 +609,12 @@
           <button class="btn gold" type="button" id="genPromptBtn">توليد البرومبت من الفكرة</button>
           <button class="btn primary" type="button" id="buildFromIdeaBtn">إنشاء المشاهد من الفكرة</button>
           <span class="status" id="ideaStatus"></span>
+        </div>
+        <div id="sbPreview" hidden></div>
+        <div class="note">
+          <b>برومبت احترافي فيه مشاهد مرقّمة (SCENE 01…)؟</b>
+          الصقه في خانة البرومبت ثم اضغط «إنشاء المشاهد من الفكرة»: سيحلّله الاستوديو محلياً على جهازك — دون مفتاح ودون إنترنت — إلى مشاهد بعدد كتل SCENE فقط، بالنصوص العربية والمدد المكتوبة فيه، ويعرضها عليك للمراجعة والتعديل قبل التطبيق. لن يدخل نصّ البرومبت الخام إلى أي مشهد أبداً.
+          <br /><b>حدّ صادق:</b> المشاهد تُرسم بالكود (موشن جرافيك سينمائي) بنصوص عربية دقيقة ١٠٠٪ لأنها مرسومة لا مولّدة بالذكاء الاصطناعي — وليست لقطات مصوَّرة حقيقية لطلاب أو فصول، فتوليد لقطات واقعية يحتاج خدمة مدفوعة ولا يعمل داخل صفحة ثابتة.
         </div>
       </section>
 
@@ -720,6 +760,17 @@ var THEMES = {
   pure:   { name:"نقي",    bg:"#ffffff", bg2:"#e9efe9", text:"#1d2b22", muted:"#5c6f63", accent:"#166534", chip:"rgba(22,101,52,.10)" }
 };
 var TYPE_NAMES = { hook:"عنوان رئيسي", points:"نقاط متتابعة", verse:"نصّ مقدّس", text:"شرح", outro:"خاتمة" };
+/* أنماط حركة الموشن جرافيك — تُختار تلقائياً من محتوى المشهد وتُغيَّر من أيقونات الأسفل أو من محرّر المشهد */
+var MOTIONS = { auto:"تلقائي حسب المحتوى", notebook:"دفتر وقلم ذهبي", float:"أيقونات تعليمية عائمة", calendar:"تقويم وجرس", cards:"بطاقتان منزلقتان", lines:"أسطر حركية متتابعة", stars:"نجوم وجسيمات ذهبية", fade:"ظهور ناعم" };
+var MOTION_ORDER = ["auto","notebook","float","calendar","cards","lines","stars","fade"];
+function effMotion(scene){
+  if (scene && scene.motion && scene.motion !== "auto" && MOTIONS[scene.motion]) return scene.motion;
+  if (!scene) return "fade";
+  if (scene.type === "outro") return "stars";
+  if (scene.type === "points") return "lines";
+  if (scene.type === "hook") return "notebook";
+  return "fade";
+}
 var SEG_NAMES = { hook:"عنوان", points:"نقاط", verse:"نصّ", text:"شرح", outro:"خاتمة" };
 
 var TEMPLATES = [
@@ -775,6 +826,14 @@ var TEMPLATES = [
     {type:"points", title:"أحداث القصة", body:"", points:["خرج يونس من قومه فابتلعه الحوت في البحر","نادى في الظلمات دعاءه العظيم","فنجّاه الله وأعاده إلى قومه فآمنوا"], duration:9},
     {type:"verse", title:"دعاء ذي النون", body:"«لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ\nإِنِّي كُنتُ مِنَ الظَّالِمِينَ»\n[الأنبياء: ٨٧]", points:[], duration:8},
     {type:"outro", title:"العبرة", body:"لا يقنط من رحمة الله أحد", points:[], duration:4}
+  ]},
+  { group:"قوالب تعليمية", name:"إعلان امتحانات الفصل الأول", desc:"إعلان رسمي سينمائي من إدارة المدرسة: ٦ مشاهد بأنماط حركة جاهزة — أرفق تعليقك الصوتي فقط واضبط المدد عليه.", ratio:"16:9", theme:"navy", font:"Cairo", scenes:[
+    {type:"hook", title:"مِنْ قَلْبِ مَدْرَسَةِ 08 مَايُو 1945", body:"أَوْلَادْ رَشَّاشَ", points:[], duration:7, motion:"notebook"},
+    {type:"points", title:"بِالْجِدِّ وَالِاجْتِهَادِ... نَصْنَعُ النَّجَاحَ", body:"", points:["فتح الدفتر ومراجعة الدروس","حلّ تمارين الرياضيات بهدوء","تنظيم الأدوات المدرسية"], duration:10, motion:"float"},
+    {type:"text", title:"انْطِلَاقُ امْتِحَانَاتِ الْفَصْلِ الْأَوَّلِ", body:"ابْتِدَاءً مِنْ يَوْمِ الْأَحَدِ", points:["جَمِيعُ الْمُسْتَوَيَاتِ الدِّرَاسِيَّةِ"], duration:13, motion:"calendar"},
+    {type:"points", title:"بِاسْتِثْنَاءِ", body:"", points:["الْقِسْمُ التَّحْضِيرِيُّ","السَّنَةُ الْأُولَى"], duration:9, motion:"cards"},
+    {type:"points", title:"الْأُسْرَةُ... دَعْمٌ وَمُرَافَقَةٌ", body:"", points:["الْأُسْتَاذُ... تَوْجِيهٌ وَتَأْطِيرٌ","الْمَدْرَسَةُ... رِعَايَةٌ وَمَسْؤُولِيَّةٌ"], duration:10, motion:"lines"},
+    {type:"outro", title:"ثِقُوا بِأَنْفُسِكُمْ...", body:"وَاجْعَلُوا مِنَ الْمُرَاجَعَةِ سَبِيلًا لِلتَّفَوُّقِ\nبِالتَّوْفِيقِ وَالنَّجَاحِ لِجَمِيعِ أَبْنَائِنَا", points:["إِدَارَةُ مَدْرَسَةِ 08 مَايُو 1945","أَوْلَادْ رَشَّاشَ – وِلَايَةُ خَنْشَلَةَ"], duration:11, motion:"stars"}
   ]}
 ];
 
@@ -785,7 +844,7 @@ var project = {
   ratio:"9:16", theme:"gold", font:"Cairo", tts:false, rate:1,
   scenes:[]
 };
-function cloneScenes(scenes){ return scenes.map(function(s){ return {type:s.type, title:s.title, body:s.body, points:s.points.slice(), duration:s.duration, visual: s.visual ? JSON.parse(JSON.stringify(s.visual)) : {kind:"none"}}; }); }
+function cloneScenes(scenes){ return scenes.map(function(s){ return {type:s.type, title:s.title, body:s.body, points:s.points.slice(), duration:s.duration, motion: s.motion || "auto", visual: s.visual ? JSON.parse(JSON.stringify(s.visual)) : {kind:"none"}}; }); }
 project.scenes = cloneScenes(TEMPLATES[4].scenes);
 
 var selectedScene = 0;
@@ -804,6 +863,9 @@ function setNarration(url, kind, label){
   try { other.pause(); other.removeAttribute("src"); other.load(); } catch(e){}
   var mel = activeMedia();
   mel.src = url;
+  mel.onloadedmetadata = function(){
+    if (!waveDur && mel.duration && isFinite(mel.duration)){ waveDur = mel.duration; drawWave(0); }
+  };
   try { mel.load(); } catch(e){}
   var kindTxt = kind === "rec" ? "تسجيل ميكروفون" : kind === "video" ? "صوت مستخرج من فيديو" : "ملف صوت";
   $("audioName").textContent = "الصوت الحالي: " + (label || kindTxt) + " (" + kindTxt + ") — يُشغَّل مع المعاينة ويُدمج في الفيديو المُصدَّر.";
@@ -831,7 +893,14 @@ function loadWaveform(url){
     }
     wavePeaks = peaks;
     drawWave(0);
-  }).catch(function(){ wavePeaks = null; drawWave(0); });
+  }).catch(function(){
+    wavePeaks = null; drawWave(0);
+    if (audioName){
+      $("audioName").textContent = "تعذّر فكّ ترميز الملف «" + audioName + "» لعرض موجته — جرّب تشغيل المعاينة: إن سمعت الصوت فالمزامنة ستعمل بمدة الملف، وإن لم يُسمَع فالملف تالف أو بصيغة لا يدعمها المتصفح (جرّب MP3 أو WAV).";
+      $("audioName").style.color = "var(--danger)";
+      setTimeout(function(){ $("audioName").style.color = ""; }, 6000);
+    }
+  });
 }
 function drawWave(curT){
   var cv = $("waveCanvas"); if (!cv) return;
@@ -939,9 +1008,11 @@ var SHAPE_PATHS = {
   arrow:   "M8 40 H62 V22 L94 50 L62 78 V60 H8 Z",
   diamond: "M50 6 L94 50 L50 94 L6 50 Z",
   book:    "M50 22 C40 12 24 10 10 13 V85 C24 82 40 84 50 92 C60 84 76 82 90 85 V13 C76 10 60 12 50 22 Z M50 22 V92",
+  bell:    "M50 6 a24 24 0 0 1 24 24 c0 15 5 20 9 24 H17 c4-4 9-9 9-24 a24 24 0 0 1 24-24 Z M41 66 a9 9 0 0 0 18 0 Z",
+  pencil:  "M6 84 L14 62 L74 8 a8 8 0 0 1 12 0 l6 6 a8 8 0 0 1 0 12 L30 80 Z M74 22 L86 34",
   mosque:  "M50 4 C58 14 70 20 70 32 H30 C30 20 42 14 50 4 Z M22 38 H78 V46 H22 Z M18 46 H82 V90 H18 Z M44 90 V64 a6 6 0 0 1 12 0 V90 Z"
 };
-var SHAPE_NAMES = { star:"نجمة", crescent:"هلال", arrow:"سهم", diamond:"معيّن", book:"كتاب", mosque:"مسجد" };
+var SHAPE_NAMES = { star:"نجمة", crescent:"هلال", arrow:"سهم", diamond:"معيّن", book:"كتاب", mosque:"مسجد", bell:"جرس", pencil:"قلم" };
 function shapeSVG(shape){
   return '<svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true"><path d="' + (SHAPE_PATHS[shape] || SHAPE_PATHS.star) + '"/></svg>';
 }
@@ -1067,9 +1138,48 @@ function buildSceneDOM(scene){
   if (visual) wrap.appendChild(visual.el);
   var credit = document.createElement("div"); credit.className = "st-credit";
   credit.textContent = "إعداد: الأستاذ غلوج يوسف";
+  /* طبقة الموشن جرافيك حسب نمط المشهد */
+  var mkind = effMotion(scene);
+  var mlayer = document.createElement("div"); mlayer.className = "st-motion";
+  var mrefs = { kind: mkind, layer: mlayer };
+  if (mkind === "notebook"){
+    var nb = document.createElement("div"); nb.className = "m-notebook";
+    nb.innerHTML = '<div class="m-page"></div><div class="m-line"></div><div class="m-pencil"></div>';
+    mlayer.appendChild(nb);
+    mrefs.line = nb.querySelector(".m-line"); mrefs.pencil = nb.querySelector(".m-pencil"); mrefs.book = nb;
+  }
+  if (mkind === "float"){
+    mrefs.floats = [];
+    ["book","pencil","star","diamond"].forEach(function(sh, fi){
+      var fl = document.createElement("div"); fl.className = "m-float";
+      fl.innerHTML = shapeSVG(sh);
+      fl.style.top = (12 + fi * 19) + "%";
+      fl.style.insetInlineStart = (fi % 2 === 0 ? 4 : 84) + "%";
+      fl.style.fontSize = (0.8 + (fi % 3) * 0.22) + "em";
+      mlayer.appendChild(fl); mrefs.floats.push(fl);
+    });
+  }
+  if (mkind === "calendar"){
+    var cal = document.createElement("div"); cal.className = "m-cal";
+    var grid = "";
+    for (var ci = 0; ci < 14; ci++) grid += '<i class="' + (ci === 6 ? "sun" : "") + '"></i>';
+    cal.innerHTML = '<div class="m-bell">' + shapeSVG("bell") + '</div><div class="m-cal-head">الأحد</div><div class="m-cal-grid">' + grid + '</div>';
+    mlayer.appendChild(cal);
+    mrefs.cal = cal; mrefs.bell = cal.querySelector(".m-bell");
+  }
+  if (mkind === "stars"){
+    mrefs.stars = [];
+    for (var si = 0; si < 16; si++){
+      var st2 = document.createElement("span"); st2.className = "m-star";
+      st2.style.top = ((si * 37 + 11) % 88 + 4) + "%";
+      st2.style.insetInlineStart = ((si * 53 + 7) % 92 + 3) + "%";
+      mlayer.appendChild(st2); mrefs.stars.push(st2);
+    }
+  }
   stageInner.appendChild(frame); stageInner.appendChild(dia); stageInner.appendChild(ch);
+  stageInner.appendChild(mlayer);
   stageInner.appendChild(wrap); stageInner.appendChild(credit);
-  dom = { title:title, bar:bar, body:body, pointEls:pointEls, wrap:wrap, visual:visual };
+  dom = { title:title, bar:bar, body:body, pointEls:pointEls, wrap:wrap, visual:visual, motion:mrefs };
   fitStageFont();
 }
 function fitStageFont(){
@@ -1084,11 +1194,53 @@ function renderStageFrame(scene, lt){
   dom.bar.style.width = (f.titleP * 34) + "%";
   dom.bar.style.opacity = f.titleP;
   if (dom.body){ dom.body.style.opacity = f.bodyP; dom.body.style.transform = "translateY(" + ((1-f.bodyP)*16) + "px)"; }
+  var mkind2 = dom.motion ? dom.motion.kind : "fade";
   dom.pointEls.forEach(function(el, i){
     var p = f.pts[i] || 0;
     el.style.opacity = p;
-    el.style.transform = "translateX(" + ((1-p)*-24) + "px)";
+    if (mkind2 === "cards"){
+      var fromSide = i % 2 === 0 ? 90 : -90;
+      el.style.transform = "translateX(" + ((1-p)*fromSide) + "px) scale(" + (0.92 + 0.08*p) + ")";
+      el.style.borderWidth = "2px";
+    } else if (mkind2 === "lines"){
+      el.style.transform = "translateY(" + ((1-p)*20) + "px) scaleX(" + (0.94 + 0.06*p) + ")";
+    } else {
+      el.style.transform = "translateX(" + ((1-p)*-24) + "px)";
+    }
   });
+  if (dom.motion){
+    var mo = dom.motion;
+    var durM = +scene.duration || 5;
+    var ph = Math.min(lt, durM * 1.2);
+    if (mo.kind === "notebook" && mo.line){
+      var handP = easeOut(clamp((lt - 0.8) / 2.4, 0, 1));
+      mo.line.style.width = (handP * 72) + "%";
+      mo.pencil.style.opacity = handP > 0 && handP < 1 ? 1 : 0;
+      mo.pencil.style.insetInlineStart = (10 + handP * 70) + "%";
+      mo.book.style.opacity = easeOut(clamp(lt / 0.8, 0, 1));
+      mo.book.style.transform = "translateX(-50%) scale(" + (0.94 + 0.06 * easeOut(clamp(lt / 1.2, 0, 1))) + ")";
+    }
+    if (mo.kind === "float" && mo.floats){
+      mo.floats.forEach(function(fl, fi){
+        var fp = easeOut(clamp((lt - 0.3 - fi * 0.22) / 0.7, 0, 1));
+        fl.style.opacity = fp * 0.9;
+        fl.style.transform = "translateY(" + (Math.sin(ph * 1.5 + fi * 1.7) * 9 - (1 - fp) * 18) + "px) rotate(" + (Math.sin(ph + fi) * 7) + "deg)";
+      });
+    }
+    if (mo.kind === "calendar" && mo.cal){
+      var cp = easeOut(clamp((lt - 0.5) / 0.9, 0, 1));
+      mo.cal.style.opacity = cp;
+      mo.cal.style.transform = "translateX(-50%) translateY(" + ((1 - cp) * 26) + "px) scale(" + (0.92 + 0.08 * cp) + ")";
+      if (mo.bell) mo.bell.style.transform = "rotate(" + (Math.sin(ph * 2.6) * 16 * cp) + "deg)";
+    }
+    if (mo.kind === "stars" && mo.stars){
+      mo.stars.forEach(function(st2, si){
+        var tw = 0.35 + 0.65 * Math.abs(Math.sin(ph * 1.8 + si * 1.3));
+        st2.style.opacity = tw * easeOut(clamp((lt - si * 0.06) / 0.6, 0, 1));
+        st2.style.transform = "translateY(" + (Math.sin(ph * 0.9 + si) * 5) + "px) scale(" + (0.7 + 0.5 * tw) + ")";
+      });
+    }
+  }
   if (dom.visual){
     var vv = dom.visual;
     var durS = +scene.duration || 5;
@@ -1219,6 +1371,38 @@ function renderStats(){
     '<span class="stat">المدة الإجمالية: <b>' + fmtTime(totalDuration()) + '</b></span>' +
     '<span class="stat">المقاس: <b>' + project.ratio + '</b></span>';
 }
+/* شريط أيقونات أنماط الحركة — كل نقرة تُعيد رسم المعاينة فوراً وتُحفظ في المشهد والتصدير */
+var MOTION_ICONS = { auto:"star", notebook:"book", float:"pencil", calendar:"bell", cards:"diamond", lines:"arrow", stars:"star", fade:"crescent" };
+function renderMotionBar(){
+  var bar = $("motionBar"); if (!bar) return;
+  bar.innerHTML = "";
+  var scene = project.scenes[selectedScene];
+  var cur = scene ? (scene.motion || "auto") : "auto";
+  MOTION_ORDER.forEach(function(k){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "motion-btn" + (cur === k ? " on" : "");
+    b.innerHTML = shapeSVG(MOTION_ICONS[k] || "star") + "<span></span>";
+    b.querySelector("span").textContent = MOTIONS[k];
+    b.setAttribute("aria-pressed", cur === k ? "true" : "false");
+    b.addEventListener("click", function(){
+      var s = project.scenes[selectedScene];
+      if (!s) return;
+      s.motion = k;
+      renderMotionBar();
+      renderEditor();
+      if (playing){ currentIdx = -1; }
+      else renderPoster();
+    });
+    bar.appendChild(b);
+  });
+  if (scene){
+    var eff = document.createElement("span");
+    eff.className = "hint"; eff.style.cssText = "color:var(--muted);font-size:.78rem;align-self:center";
+    eff.textContent = "المشهد " + (selectedScene + 1) + " يعمل الآن بنمط: " + MOTIONS[effMotion(scene)] + (cur === "auto" ? " (تلقائي)" : "");
+    bar.appendChild(eff);
+  }
+}
 
 /* ================= محرّر المشاهد ================= */
 function renderEditor(){
@@ -1241,7 +1425,7 @@ function renderEditor(){
       '</div>' +
       '<div class="scene-grid">' +
         '<div><span class="mini-label">العنوان</span><input type="text" data-f="title" value=""></div>' +
-        '<div><span class="mini-label">المدة (ثوانٍ)</span><input type="number" data-f="duration" min="2" max="60" step="1"></div>' +
+        '<div><span class="mini-label">المدة (ثوانٍ)</span><input type="number" data-f="duration" min="1" max="120" step="0.5"></div>' +
         '<div class="full"><span class="mini-label">النص / الشرح</span><textarea data-f="body" rows="3"></textarea></div>' +
         '<div class="full"><span class="mini-label">النقاط (سطر لكل نقطة — تظهر بالتتابع)</span><textarea data-f="points" rows="3"></textarea></div>' +
       '</div>' +
@@ -1267,7 +1451,7 @@ function renderEditor(){
       inp.addEventListener("input", function(){
         var f = inp.getAttribute("data-f");
         if (f === "points") s.points = inp.value.split("\n").map(function(x){ return x.trim(); }).filter(Boolean);
-        else if (f === "duration") s.duration = clamp(parseFloat(inp.value) || 5, 2, 60);
+        else if (f === "duration") s.duration = clamp(parseFloat(inp.value) || 5, 1, 120);
         else s[f] = inp.value;
         refreshChrome();
         if (!playing && selectedScene === i) renderPoster();
@@ -1290,6 +1474,24 @@ function renderEditor(){
     var kindSel = card.querySelector('[data-vf="kind"]');
     kindSel.value = normVisual(s.visual).kind;
     var extra = card.querySelector(".vis-extra");
+    /* قائمة نمط الحركة لهذا المشهد — بديل نصّي لشريط الأيقونات */
+    var mSel = document.createElement("select");
+    mSel.setAttribute("aria-label", "نمط حركة المشهد");
+    mSel.style.cssText = "width:auto;flex:0 1 210px;padding:6px 9px";
+    mSel.innerHTML = MOTION_ORDER.map(function(k){ return '<option value="' + k + '">' + MOTIONS[k] + '</option>'; }).join("");
+    mSel.value = s.motion || "auto";
+    mSel.addEventListener("change", function(){
+      s.motion = mSel.value;
+      renderMotionBar();
+      if (!playing && selectedScene === i) renderPoster();
+      else if (playing) currentIdx = -1;
+    });
+    var mLab = document.createElement("span"); mLab.className = "mini-label"; mLab.style.cssText = "width:100%;margin:8px 0 2px";
+    mLab.textContent = "نمط حركة المشهد (موشن جرافيك)";
+    var visRow = card.querySelector(".vis-row");
+    visRow.parentNode.insertBefore(mLab, visRow.nextSibling);
+    var mRow = document.createElement("div"); mRow.className = "vis-row"; mRow.appendChild(mSel);
+    visRow.parentNode.insertBefore(mRow, mLab.nextSibling);
     function fillVisExtra(){
       var v = normVisual(s.visual); s.visual = v;
       extra.innerHTML = "";
@@ -1344,8 +1546,9 @@ function markSelectedCard(){
   var cards = $("sceneList").children;
   for (var i=0;i<cards.length;i++) cards[i].classList.toggle("sel", i === selectedScene);
   highlightSegment();
+  renderMotionBar();
 }
-function refreshChrome(){ renderSegments(); renderStats(); drawWave(0); }
+function refreshChrome(){ renderSegments(); renderStats(); drawWave(0); renderMotionBar(); }
 document.querySelectorAll("[data-add]").forEach(function(btn){
   btn.addEventListener("click", function(){
     var t = btn.getAttribute("data-add");
@@ -1433,6 +1636,9 @@ function renderTemplates(){
         stopPlayback(true);
         project.scenes = cloneScenes(t.scenes);
         project.title = t.name;
+        if (t.ratio) project.ratio = t.ratio;
+        if (t.theme) project.theme = t.theme;
+        if (t.font) project.font = t.font;
         selectedScene = 0;
         renderSettings(); renderEditor(); refreshChrome(); renderPoster();
         window.scrollTo({ top:0, behavior:"smooth" });
@@ -1649,6 +1855,8 @@ function drawSceneCanvas(ctx, scene, lt, W, H, globalT, total){
     ctx.restore();
     y += szS + u*3;
   }
+  /* طبقة الموشن جرافيك في التصدير — نفس أنماط المعاينة */
+  drawMotionCanvas(ctx, scene, lt, W, H, th, u);
   /* الخاتمة: اسم القناة كبيراً */
   if (scene.type === "outro"){
     ctx.save(); ctx.globalAlpha = f.bodyP;
@@ -1669,6 +1877,94 @@ function drawSceneCanvas(ctx, scene, lt, W, H, globalT, total){
   ctx.fillStyle = "rgba(255,255,255,.18)"; ctx.fillRect(0, H-6, W, 6);
   ctx.fillStyle = th.accent; ctx.fillRect(0, H-6, W * clamp(globalT/total,0,1), 6);
 }
+function drawMotionCanvas(ctx, scene, lt, W, H, th, u){
+  var kind = effMotion(scene);
+  var dur = +scene.duration || 5;
+  var ph = Math.min(lt, dur * 1.2);
+  ctx.save();
+  if (kind === "stars"){
+    for (var si = 0; si < 22; si++){
+      var sx = ((si * 53 + 7) % 92 + 3) / 100 * W;
+      var sy = ((si * 37 + 11) % 88 + 4) / 100 * H + Math.sin(ph * 0.9 + si) * u * 0.8;
+      var tw = 0.3 + 0.7 * Math.abs(Math.sin(ph * 1.8 + si * 1.3));
+      ctx.globalAlpha = tw * easeOut(clamp((lt - si * 0.06) / 0.6, 0, 1)) * 0.9;
+      ctx.fillStyle = th.accent;
+      ctx.beginPath(); ctx.arc(sx, sy, u * 0.55 * (0.7 + 0.5 * tw), 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore(); return;
+  }
+  if (kind === "float"){
+    var fshapes = ["book","pencil","star","diamond"];
+    fshapes.forEach(function(sh, fi){
+      var fp = easeOut(clamp((lt - 0.3 - fi * 0.22) / 0.7, 0, 1));
+      if (fp <= 0) return;
+      var fx = (fi % 2 === 0 ? 0.07 : 0.90) * W;
+      var fy = (0.16 + fi * 0.19) * H + Math.sin(ph * 1.5 + fi * 1.7) * u * 1.6;
+      ctx.save();
+      ctx.globalAlpha = fp * 0.85;
+      ctx.translate(fx, fy); ctx.rotate(Math.sin(ph + fi) * 0.12);
+      var fsz = u * 6.5 * (0.8 + (fi % 3) * 0.22);
+      ctx.scale(fsz / 100, fsz / 100); ctx.translate(-50, -50);
+      ctx.fillStyle = th.accent;
+      try { ctx.fill(new Path2D(SHAPE_PATHS[sh])); } catch(e){}
+      ctx.restore();
+    });
+    ctx.restore(); return;
+  }
+  var bandY = H * 0.815, bandH = H * 0.105;
+  if (kind === "notebook"){
+    var bp = easeOut(clamp(lt / 0.8, 0, 1));
+    var bw = W * 0.34, bh = bandH, bx = cx0(W) - bw / 2;
+    ctx.globalAlpha = bp;
+    ctx.fillStyle = "rgba(255,255,255,.13)";
+    roundRectPath(ctx, bx, bandY, bw, bh, u * 1.4); ctx.fill();
+    ctx.strokeStyle = th.accent; ctx.lineWidth = Math.max(2, u * 0.35); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx0(W), bandY); ctx.lineTo(cx0(W), bandY + bh);
+    ctx.strokeStyle = "rgba(0,0,0,.25)"; ctx.stroke();
+    var handP = easeOut(clamp((lt - 0.8) / 2.4, 0, 1));
+    if (handP > 0){
+      ctx.fillStyle = th.accent;
+      roundRectPath(ctx, bx + bw * 0.10, bandY + bh * 0.42, bw * 0.80 * handP, Math.max(3, u * 0.7), u * 0.35); ctx.fill();
+    }
+    ctx.restore(); return;
+  }
+  if (kind === "calendar"){
+    var cp = easeOut(clamp((lt - 0.5) / 0.9, 0, 1));
+    if (cp <= 0){ ctx.restore(); return; }
+    var cw = W * 0.30, chh = bandH * 1.15, cxp = cx0(W) - cw / 2, cyp = bandY - bandH * 0.08 + (1 - cp) * u * 3;
+    ctx.globalAlpha = cp;
+    ctx.fillStyle = "rgba(255,255,255,.10)";
+    roundRectPath(ctx, cxp, cyp, cw, chh, u * 1.4); ctx.fill();
+    ctx.strokeStyle = th.accent; ctx.lineWidth = Math.max(2, u * 0.35); ctx.stroke();
+    ctx.fillStyle = th.accent; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "900 " + (u * 3.4) + 'px "' + project.font + '","Cairo",sans-serif';
+    ctx.fillText("الأحد", cx0(W), cyp + chh * 0.24);
+    var cell = cw / 8, gy = cyp + chh * 0.52;
+    for (var gi = 0; gi < 14; gi++){
+      var gx = cxp + cell * 0.6 + (gi % 7) * cell, gyy = gy + Math.floor(gi / 7) * (chh * 0.26);
+      if (gi === 6){
+        ctx.save();
+        ctx.strokeStyle = th.accent; ctx.lineWidth = Math.max(2, u * 0.4);
+        ctx.beginPath(); ctx.arc(gx, gyy, u * 1.9 * (0.8 + 0.2 * Math.sin(ph * 3)), 0, Math.PI * 2); ctx.stroke();
+        ctx.fillStyle = th.accent; ctx.beginPath(); ctx.arc(gx, gyy, u * 0.8, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+      } else {
+        ctx.fillStyle = "rgba(255,255,255,.25)";
+        roundRectPath(ctx, gx - cell * 0.3, gyy - u * 0.8, cell * 0.6, u * 1.6, u * 0.5); ctx.fill();
+      }
+    }
+    /* جرس متأرجح */
+    ctx.save();
+    ctx.translate(cxp + cw + u * 1.5, cyp - u * 1.2); ctx.rotate(Math.sin(ph * 2.6) * 0.28 * cp);
+    var bsz = u * 5; ctx.scale(bsz / 100, bsz / 100); ctx.translate(-50, -10);
+    ctx.fillStyle = th.accent;
+    try { ctx.fill(new Path2D(SHAPE_PATHS.bell)); } catch(e){}
+    ctx.restore();
+    ctx.restore(); return;
+  }
+  ctx.restore();
+}
+function cx0(W){ return W / 2; }
 function roundRectPath(ctx, x, y, w, h, r){
   ctx.beginPath();
   ctx.moveTo(x+r, y);
@@ -1681,6 +1977,49 @@ function roundRectPath(ctx, x, y, w, h, r){
 
 /* ================= تصدير WebM ================= */
 var exporting = false, exportCancel = false, mediaDestReady = false;
+var exportMusicCtx = null;
+/* موسيقى خلفية هادئة + مؤثرات (حفيف عند كل مشهد، جرس عند مشهد التقويم، كتابة عند الدفتر)
+   مولّدة بـ WebAudio وتُخلط فعلياً في مسار صوت الملف المُصدَّر — تحت مستوى التعليق */
+function scheduleMusicSfx(ac, dest, total){
+  var t0 = ac.currentTime + 0.08;
+  var mg = ac.createGain();
+  mg.gain.setValueAtTime(0.0001, t0);
+  mg.gain.exponentialRampToValueAtTime(0.035, t0 + 1.6);
+  mg.gain.setValueAtTime(0.035, Math.max(t0 + 1.6, t0 + total - 1.6));
+  mg.gain.exponentialRampToValueAtTime(0.0001, t0 + total);
+  mg.connect(dest); mg.connect(ac.destination);
+  [196, 246.94, 293.66].forEach(function(fr){
+    var o = ac.createOscillator(); o.type = "sine"; o.frequency.value = fr;
+    o.connect(mg); o.start(t0); o.stop(t0 + total + 0.1);
+  });
+  var nb = ac.createBuffer(1, ac.sampleRate, ac.sampleRate);
+  var nd = nb.getChannelData(0);
+  for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  var acc = 0;
+  project.scenes.forEach(function(s){
+    var st = t0 + acc, dur = +s.duration || 0, kind = effMotion(s);
+    var src = ac.createBufferSource(); src.buffer = nb;
+    var bp = ac.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = 1.1;
+    bp.frequency.setValueAtTime(420, st);
+    bp.frequency.exponentialRampToValueAtTime(1900, st + 0.38);
+    var g = ac.createGain();
+    g.gain.setValueAtTime(0.0001, st);
+    g.gain.exponentialRampToValueAtTime(kind === "notebook" ? 0.05 : 0.09, st + 0.1);
+    g.gain.exponentialRampToValueAtTime(0.0001, st + 0.42);
+    src.connect(bp); bp.connect(g); g.connect(dest); g.connect(ac.destination);
+    src.start(st); src.stop(st + 0.5);
+    if (kind === "calendar"){
+      var bo = ac.createOscillator(); bo.type = "sine"; bo.frequency.value = 1318.5;
+      var bg = ac.createGain();
+      bg.gain.setValueAtTime(0.0001, st + 0.35);
+      bg.gain.exponentialRampToValueAtTime(0.13, st + 0.42);
+      bg.gain.exponentialRampToValueAtTime(0.0001, st + 1.8);
+      bo.connect(bg); bg.connect(dest); bg.connect(ac.destination);
+      bo.start(st + 0.35); bo.stop(st + 1.9);
+    }
+    acc += dur;
+  });
+}
 function exportDims(){
   var q = parseInt($("expQuality").value, 10) || 1080;
   if (project.ratio === "16:9") return { w: q === 1080 ? 1920 : 1280, h: q === 1080 ? 1080 : 720 };
@@ -1721,6 +2060,14 @@ $("exportWebmBtn").addEventListener("click", async function(){
       mel.currentTime = 0;
     } catch(e){ actx = null; }
   }
+  try {
+    var mxCtx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    var mxDest = mxCtx.createMediaStreamDestination();
+    tracks = tracks.concat(mxDest.stream.getAudioTracks());
+    scheduleMusicSfx(mxCtx, mxDest, totalDuration());
+    if (mxCtx.state === "suspended") mxCtx.resume();
+    exportMusicCtx = actx ? null : mxCtx;
+  } catch(e){}
   var stream = new MediaStream(tracks);
   var mime = "";
   ["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm"].forEach(function(m){
@@ -1752,6 +2099,7 @@ $("exportWebmBtn").addEventListener("click", async function(){
   if (audioURL && mel) mel.pause();
   try { rec.stop(); } catch(e){}
   await done;
+  if (exportMusicCtx){ try { exportMusicCtx.close(); } catch(e){} exportMusicCtx = null; }
   exporting = false;
   $("exportWebmBtn").disabled = false; $("cancelWebmBtn").disabled = true;
   if (exportCancel){
@@ -1822,7 +2170,7 @@ function buildHyperframesHTML(){
       visTl = '  tl.fromTo("#' + id + '-vis", {opacity:0, scale:0.3, rotate:-16}, {opacity:1, scale:1, rotate:0, duration:0.8, ease:"back.out(1.7)"}, ' + (start + 0.8).toFixed(2) + ');\n';
     }
     scenesHtml +=
-'    <section class="clip scene scene-' + s.type + '" id="' + id + '" data-start="' + start.toFixed(2) + '" data-duration="' + (+s.duration).toFixed(2) + '" data-track-index="0">\n' +
+'    <section class="clip scene scene-' + s.type + '" id="' + id + '" data-start="' + start.toFixed(2) + '" data-duration="' + (+s.duration).toFixed(2) + '" data-motion="' + effMotion(s) + '" data-track-index="0">\n' +
 '      <div class="frame"></div><div class="diamond"></div>\n' +
 '      <div class="channel">' + escHtml(project.channel) + '</div>\n' +
 '      <div class="body-wrap">\n' +
@@ -2184,17 +2532,14 @@ $("syncDurBtn").addEventListener("click", function(){
   var st = $("syncStatus");
   if (!waveDur){ st.textContent = "ارفع صوتاً أو سجّله أولاً حتى تُعرف مدته."; st.className = "status err"; return; }
   var total = totalDuration() || 1;
-  var k = waveDur / total;
-  project.scenes.forEach(function(s){ s.duration = clamp(Math.round(s.duration * k * 2) / 2, 2, 60); });
-  var diff = Math.round((waveDur - totalDuration()) * 2) / 2;
-  if (diff){
-    var li = 0;
-    project.scenes.forEach(function(s, i){ if (s.duration > project.scenes[li].duration) li = i; });
-    var nd = clamp(project.scenes[li].duration + diff, 2, 60);
-    project.scenes[li].duration = nd;
-  }
+  var target = waveDur, acc = 0, n = project.scenes.length;
+  project.scenes.forEach(function(s, i){
+    if (i < n - 1){ s.duration = Math.round(s.duration / total * target * 100) / 100; acc += s.duration; }
+    else s.duration = Math.max(0.5, Math.round((target - acc) * 100) / 100);
+  });
   renderEditor(); refreshChrome(); renderPoster();
-  st.textContent = "زومنت المدد: مجموع المشاهد الآن " + fmtTime(totalDuration()) + " ومدة الصوت " + fmtTime(waveDur) + ".";
+  var parts = project.scenes.map(function(s, i){ return "مشهد " + (i + 1) + ": " + (+s.duration).toFixed(1) + "ث"; });
+  st.textContent = "ضُبطت المدد تناسبياً على مدة الصوت (" + target.toFixed(2) + " ثانية) — المجموع الآن " + totalDuration().toFixed(2) + " ثانية. " + parts.join(" · ");
   st.className = "status ok";
 });
 
@@ -2246,8 +2591,16 @@ $("ideaFile").addEventListener("change", function(){
   reader.onload = function(){
     var txt = String(reader.result || "");
     $("ideaPrompt").value = txt;
-    if (!$("ideaText").value.trim()) $("ideaText").value = txt.slice(0, 600);
-    var st = $("ideaStatus"); st.textContent = "قُرئ الملف «" + f.name + "» ووُضع في خانة البرومبت."; st.className = "status ok";
+    var st = $("ideaStatus");
+    var sb = parseStoryboard(txt);
+    if (sb){
+      renderSBPreview(sb, txt);
+      st.textContent = "قُرئ الملف «" + f.name + "» وحُلّل إلى " + sb.length + " مشاهد — راجعها بالأسفل وطبّقها.";
+      st.className = "status ok";
+    } else {
+      if (!$("ideaText").value.trim()) $("ideaText").value = txt.slice(0, 600);
+      st.textContent = "قُرئ الملف «" + f.name + "» ووُضع في خانة البرومبت."; st.className = "status ok";
+    }
   };
   reader.readAsText(f);
   this.value = "";
@@ -2280,15 +2633,118 @@ $("genPromptBtn").addEventListener("click", function(){
     "أعد النتيجة JSON فقط بهذا الشكل: {\"scenes\":[{\"type\":\"hook|points|verse|text|outro\",\"title\":\"\",\"body\":\"\",\"points\":[\"\"],\"duration\":6}]}";
   st.textContent = "وُلّد البرومبت — انسخه لأي أداة، أو أنشئ المشاهد مباشرة بالزر الآخر."; st.className = "status ok";
 });
+/* ===== محلّل الستوريبورد المحلي: برومبت فيه كتل SCENE يتحوّل إلى مشاهد حقيقية =====
+   يعمل على الجهاز دون مفتاح ودون إنترنت. نصّ البرومبت الخام لا يدخل أي مشهد أبداً. */
+function parseStoryboard(text){
+  var t = String(text || "");
+  var re = /SCENE\s*0*(\d+)\s*[^\n(]*\(\s*(\d+(?:\.\d+)?)\s*[–—\-]\s*(\d+(?:\.\d+)?)\s*(?:seconds|second|sec|s)?\s*\)/gi;
+  var matches = [], m;
+  while ((m = re.exec(t))){ matches.push({ end: re.lastIndex, idx: m.index, start: parseFloat(m[2]), stop: parseFloat(m[3]) }); }
+  if (matches.length < 2) return null;
+  var scenes = [];
+  matches.forEach(function(mm, i){
+    var block = t.slice(mm.end, i + 1 < matches.length ? matches[i + 1].idx : t.length);
+    block = block.split(/\n\s*(?:#{0,3}\s*)?(?:4\.|5\.|6\.|AUDIO SYNCHRONIZATION|STRICT ARABIC|PROFESSIONAL FINISHING|Production Signature)/i)[0];
+    var quotes = [], q, qre = /«([^»]{2,140})»/g;
+    while ((q = qre.exec(block))) quotes.push(q[1].trim());
+    if (!quotes.length){
+      var qre2 = /"([^"]{2,140})"/g;
+      while ((q = qre2.exec(block))) if (/[؀-ۿ]/.test(q[1])) quotes.push(q[1].trim());
+    }
+    if (!quotes.length) return;
+    var motion = "fade";
+    if (/calendar|bell|تقويم|جرس/i.test(block)) motion = "calendar";
+    else if (/cards? slide|two elegant|بطاقت/i.test(block)) motion = "cards";
+    else if (/floating|عائمة/i.test(block)) motion = "float";
+    else if (/kinetic typography/i.test(block)) motion = "lines";
+    else if (/notebook|pencil|دفتر|قلم/i.test(block)) motion = "notebook";
+    else if (/stars|particles|نجوم|جسيمات/i.test(block)) motion = "stars";
+    if (i === 0 && motion === "fade") motion = "notebook";
+    if (i === matches.length - 1) motion = "stars";
+    var title, body = "", points = [], type;
+    if (motion === "cards"){
+      var exIdx = -1;
+      quotes.forEach(function(x, xi){ if (/اسْتِثْنَاء|استثناء/.test(x)) exIdx = xi; });
+      title = exIdx >= 0 ? quotes[exIdx] : "بِاسْتِثْنَاءِ";
+      points = quotes.filter(function(x, xi){ return xi !== exIdx; });
+      type = "points";
+    } else if (i === matches.length - 1 && quotes.length > 2){
+      type = "outro"; title = quotes[0]; body = quotes[1] || ""; points = quotes.slice(2);
+    } else if (motion === "lines" || quotes.length > 2){
+      type = "points"; title = quotes[0]; points = quotes.slice(1);
+      if (motion === "calendar"){ body = points.length ? points[0] : ""; points = points.slice(1); type = "text"; if (points.length) type = "points"; }
+    } else {
+      type = i === 0 ? "hook" : (i === matches.length - 1 ? "outro" : "text");
+      title = quotes[0];
+      body = quotes.length > 1 ? quotes[1] : "";
+      if (i === matches.length - 1 && quotes.length > 2){ body = quotes[1]; points = quotes.slice(2); }
+    }
+    scenes.push({ type: type, title: title, body: body, points: points, duration: Math.max(2, mm.stop - mm.start), visual: { kind: "none" }, motion: motion });
+  });
+  return scenes.length >= 2 ? scenes : null;
+}
+var pendingSB = null;
+function renderSBPreview(scenes, srcText){
+  pendingSB = { scenes: scenes, src: srcText || "" };
+  var box = $("sbPreview");
+  var total = scenes.reduce(function(a, s){ return a + s.duration; }, 0);
+  var titleM = String(srcText || "").match(/Project Title:\s*(.+)/);
+  box.innerHTML = "<h3>تم استخراج " + scenes.length + " مشاهد من البرومبت — راجعها قبل التطبيق</h3>" +
+    "<p>المدة الإجمالية " + fmtTime(total) + " · النصوص العربية والمدد كما وردت في الستوريبورد، ونصّ البرومبت الخام لن يدخل أي مشهد. عدّل أي عنوان أو مدة هنا ثم اضغط «تطبيق المشاهد».</p>";
+  scenes.forEach(function(s, i){
+    var row = document.createElement("div"); row.className = "sb-row";
+    row.innerHTML = '<div><span class="sb-meta">مشهد ' + (i + 1) + ' · نمط الحركة: ' + MOTIONS[s.motion] + '</span>' +
+      '<input type="text" data-sb="title" value=""></div>' +
+      '<div><span class="mini-label">المدة (ثوانٍ)</span><input type="number" data-sb="duration" min="1" max="120" step="0.5"></div>';
+    row.querySelector('[data-sb="title"]').value = s.title;
+    row.querySelector('[data-sb="duration"]').value = s.duration;
+    box.appendChild(row);
+  });
+  var row2 = document.createElement("div"); row2.className = "add-row";
+  var apply = document.createElement("button"); apply.type = "button"; apply.className = "btn primary"; apply.textContent = "تطبيق المشاهد";
+  var edit = document.createElement("button"); edit.type = "button"; edit.className = "btn"; edit.textContent = "تعديل قبل التطبيق";
+  var cancel = document.createElement("button"); cancel.type = "button"; cancel.className = "btn"; cancel.textContent = "إلغاء";
+  edit.addEventListener("click", function(){
+    var first = box.querySelector('[data-sb="title"]');
+    if (first){ first.focus(); first.select(); }
+    box.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+  cancel.addEventListener("click", function(){ pendingSB = null; box.hidden = true; box.innerHTML = ""; });
+  apply.addEventListener("click", function(){
+    if (!pendingSB) return;
+    var rows = box.querySelectorAll(".sb-row");
+    pendingSB.scenes.forEach(function(s, i){
+      var r = rows[i]; if (!r) return;
+      s.title = r.querySelector('[data-sb="title"]').value.trim() || s.title;
+      s.duration = clamp(parseFloat(r.querySelector('[data-sb="duration"]').value) || s.duration, 1, 120);
+    });
+    var scenes2 = pendingSB.scenes;
+    if (/16\s*:\s*9/.test(pendingSB.src)) project.ratio = "16:9";
+    if (/Cairo/i.test(pendingSB.src)) project.font = "Cairo";
+    if (/navy|كحلي/i.test(pendingSB.src)) project.theme = "navy";
+    var ttl = titleM && /[؀-ۿ]/.test(titleM[1]) ? titleM[1].trim().replace(/\.*$/, "") : "";
+    box.hidden = true; box.innerHTML = ""; pendingSB = null;
+    if (applyBuiltScenes(scenes2, ttl)){
+      var st = $("ideaStatus");
+      st.textContent = "طُبّقت " + scenes2.length + " مشاهد من الستوريبورد بأنماط حركتها — شغّل المعاينة، أرفق صوتك، ثم صدّر.";
+      st.className = "status ok";
+    }
+  });
+  row2.appendChild(apply); row2.appendChild(edit); row2.appendChild(cancel);
+  box.appendChild(row2);
+  box.hidden = false;
+  box.scrollIntoView({ behavior: "smooth", block: "center" });
+}
 function normalizeScenes(list){
   var types = { hook:1, points:1, verse:1, text:1, outro:1 };
-  return (list || []).map(function(s){
+  return (list || []).slice(0, 12).map(function(s){
     return {
       type: types[s.type] ? s.type : "text",
       title: String(s.title || "").slice(0, 90),
       body: String(s.body || ""),
       points: Array.isArray(s.points) ? s.points.map(function(p){ return String(p); }).filter(Boolean).slice(0, 7) : [],
-      duration: clamp(parseFloat(s.duration) || 6, 3, 25),
+      duration: clamp(parseFloat(s.duration) || 6, 3, 60),
+      motion: "auto",
       visual: { kind: "none" }
     };
   }).filter(function(s){ return s.title || s.body || s.points.length; });
@@ -2314,6 +2770,11 @@ function localScenesFromText(text){
     scenes.push({ type:"text", title: i === 0 ? "الشرح" : "تابع الشرح", body: l, points: [], duration: clamp(4 + l.length / 22, 4, 18), visual: { kind:"none" } });
   });
   scenes.push({ type:"outro", title: "شكراً لحسن متابعتكم", body: "", points: [], duration: 4, visual: { kind:"none" } });
+  if (scenes.length > 12){
+    var tail = scenes[scenes.length - 1];
+    scenes = scenes.slice(0, 11);
+    scenes.push(tail);
+  }
   return scenes;
 }
 function applyBuiltScenes(scenes, titleText){
@@ -2374,11 +2835,20 @@ function geminiGenerateScenes(idea, extraPrompt){
 }
 $("buildFromIdeaBtn").addEventListener("click", function(){
   var idea = $("ideaText").value.trim();
+  var promptTxt = $("ideaPrompt").value.trim();
   var st = $("ideaStatus");
-  if (!idea && !$("ideaPrompt").value.trim()){ st.textContent = "اكتب الفكرة أو أرفق برومبتاً أولاً."; st.className = "status err"; return; }
+  if (!idea && !promptTxt){ st.textContent = "اكتب الفكرة أو أرفق برومبتاً أولاً."; st.className = "status err"; return; }
+  /* أولاً: هل النص برومبت ستوريبورد فيه كتل SCENE؟ يُحلَّل محلياً قبل أي توليد */
+  var sb = parseStoryboard(promptTxt) || parseStoryboard(idea);
+  if (sb){
+    renderSBPreview(sb, promptTxt || idea);
+    st.textContent = "حُلّل البرومبت محلياً إلى " + sb.length + " مشاهد — راجع ملخص الستوريبورد بالأسفل وعدّل ثم طبّق.";
+    st.className = "status ok";
+    return;
+  }
   var btn = this; btn.disabled = true;
   st.className = "status";
-  var source = idea || $("ideaPrompt").value.trim();
+  var source = idea || promptTxt;
   st.textContent = $("gemKey").value.trim() ? "جارٍ توليد المشاهد عبر Gemini…" : "جارٍ بناء المشاهد محلياً من نصّك…";
   geminiGenerateScenes(source, $("ideaPrompt").value.trim()).then(function(scenes){
     var via = "Gemini";
