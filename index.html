@@ -408,9 +408,8 @@
             <li>اكتب الفكرة أو الصق نصاً، أو ارفع ملفاً نصياً أو برومبت جاهزاً أو صوراً، ثم «توليد البرومبت» و«إنشاء المشاهد».</li>
             <li>إن أدخلت مفتاح Gemini (يُحفظ على جهازك فقط) تُولَّد المشاهد بذكاء؛ وبدونه يبني الاستوديو المشاهد محلياً من نصّك مباشرة.</li>
           </ul>
-          <h3>٤) التصدير إلى MP4 احترافي (HyperFrames)</h3>
-          <p>«تركيبة HyperFrames» التي تنزّلها من قسم التصدير هي ملف الفيديو نفسه بصيغة HTML. تحويلها إلى MP4 يحتاج حاسوباً عليه Node.js (٢٢.١٩ فأحدث) وFFmpeg وأداة وكيل برمجة — أو أرسل التركيبة وملف الصوت إلى Muse فيعرضهما لك MP4. الأوامر:</p>
-          <div class="cmd-row"><code class="cmd">npx skills add heygen-com/hyperframes</code><button class="btn" type="button" data-copy="npx skills add heygen-com/hyperframes">نسخ</button></div>
+          <h3>٤) التصدير إلى MP4 احترافي (تركيبة احترافية)</h3>
+          <p>«التركيبة الاحترافية» التي تنزّلها من قسم التصدير هي ملف الفيديو نفسه بصيغة HTML. تحويلها إلى MP4 يحتاج حاسوباً عليه Node.js (٢٢.١٩ فأحدث) وFFmpeg وأداة وكيل برمجة — أو أرسل التركيبة وملف الصوت إلى Muse فيعرضهما لك MP4. الأوامر:</p>
           <div class="cmd-row"><code class="cmd">npx hyperframes preview</code><button class="btn" type="button" data-copy="npx hyperframes preview">نسخ</button></div>
           <div class="cmd-row"><code class="cmd">npx hyperframes lint</code><button class="btn" type="button" data-copy="npx hyperframes lint">نسخ</button></div>
           <div class="cmd-row"><code class="cmd">npx hyperframes render</code><button class="btn" type="button" data-copy="npx hyperframes render">نسخ</button></div>
@@ -433,7 +432,7 @@
           <h3>مخارج الإنتاج</h3>
           <ul>
             <li>فيديو WebM مباشر من المتصفح مع دمج ملف الصوت.</li>
-            <li>تركيبة HyperFrames تُعرض MP4 احترافياً بجودة تصل إلى 1080×1920 مع دمج الصوت داخل الملف.</li>
+            <li>التركيبة الاحترافية تُعرض MP4 احترافياً بجودة تصل إلى 1080×1920 مع دمج الصوت داخل الملف.</li>
             <li>ملف مشروع JSON للحفظ والمتابعة في أي وقت.</li>
           </ul>
           <p>إعداد وتصميم: <b>الأستاذ غلوج يوسف</b> — ناظر التعليم الابتدائي، مدرسة 08 ماي 45 أولاد رشاش، ولاية خنشلة.</p>
@@ -446,7 +445,7 @@
           <span class="sec-num">١</span>
           <div>
             <h2>استوديو الإنتاج</h2>
-            <p>صمّم مشاهد الفيديو، عاينها متحركة، ثم صدّرها فيديو أو تركيبة HyperFrames.</p>
+            <p>صمّم مشاهد الفيديو، عاينها متحركة، ثم صدّرها فيديو أو تركيبة MP4 احترافية.</p>
           </div>
         </div>
         <div class="workspace">
@@ -537,7 +536,7 @@
             <div class="note">
               <b>كيف يُنتَج الفيديو النهائي؟</b>
               المعاينة هنا فورية من هاتفك. للتصدير عندك طريقان في قسم «التصدير» بالأسفل:
-              فيديو WebM مباشر من المتصفح، أو «تركيبة HyperFrames» ترسلها إلى Muse
+              فيديو WebM مباشر من المتصفح، أو «التركيبة الاحترافية» ترسلها إلى Muse
               فيعرضها لك ملف MP4 حقيقياً بجودة 1080×1920 مع دمج الصوت داخل الملف.
             </div>
           </div>
@@ -616,7 +615,7 @@
           <span class="sec-num">٥</span>
           <div>
             <h2>التصدير</h2>
-            <p>ثلاثة مخارج: فيديو فوري من المتصفح، تركيبة HyperFrames للعرض الاحترافي MP4، وملف مشروع للمتابعة لاحقاً.</p>
+            <p>ثلاثة مخارج: فيديو فوري من المتصفح، تركيبة احترافية للعرض MP4، وملف مشروع للمتابعة لاحقاً.</p>
           </div>
         </div>
         <div class="export-grid">
@@ -637,13 +636,13 @@
             <a class="dl" id="webmDl" download="video.webm">تنزيل الفيديو (WebM)</a>
           </div>
           <div class="export-box">
-            <h3>تركيبة HyperFrames ‏(MP4 احترافي)</h3>
-            <p>ملف HTML واحد بسمات التوقيت الرسمية <span dir="ltr">data-start / data-duration</span> وخط زمني GSAP — هو نفسه ملف الفيديو عند HyperFrames. نزّله وأرسله إلى Muse مع ملف الصوت إن وجد، فيعرضه لك MP4 بلا علامة مائية.</p>
+            <h3>التركيبة الاحترافية ‏(MP4)</h3>
+            <p>ملف HTML واحد بسمات التوقيت الرسمية <span dir="ltr">data-start / data-duration</span> وخط زمني GSAP — هو نفسه ملف الفيديو الجاهز للعرض إلى MP4. نزّله وأرسله إلى Muse مع ملف الصوت إن وجد، فيعرضه لك MP4 بلا علامة مائية.</p>
             <div class="field">
               <label for="hfAudioName">اسم ملف الصوت المرافق <span class="hint">(اختياري، مثال: narration.mp3)</span></label>
               <input type="text" id="hfAudioName" placeholder="narration.mp3" dir="ltr" style="text-align:left" />
             </div>
-            <button class="btn gold" id="exportHfBtn" type="button">تنزيل تركيبة HyperFrames</button>
+            <button class="btn gold" id="exportHfBtn" type="button">تنزيل التركيبة الاحترافية</button>
             <div class="status" id="hfStatus"></div>
           </div>
           <div class="export-box">
@@ -663,7 +662,7 @@
           <span class="sec-num">٦</span>
           <div>
             <h2>مولّد البرومبت الجاهز</h2>
-            <p>برومبت إنتاج فيديو HyperFrames تُملأ خاناته من هنا ويُنسخ بضغطة واحدة لأي أداة ذكاء اصطناعي للبرمجة.</p>
+            <p>برومبت إنتاج فيديو احترافي تُملأ خاناته من هنا ويُنسخ بضغطة واحدة لأي أداة ذكاء اصطناعي للبرمجة.</p>
           </div>
         </div>
         <div class="row2">
@@ -1692,7 +1691,7 @@ $("exportWebmBtn").addEventListener("click", async function(){
   var status = $("webmStatus");
   if (exporting) return;
   if (typeof MediaRecorder === "undefined" || !HTMLCanvasElement.prototype.captureStream){
-    status.textContent = "متصفحك لا يدعم تسجيل الفيديو. استخدم «تركيبة HyperFrames» بدلاً منه.";
+    status.textContent = "متصفحك لا يدعم تسجيل الفيديو. استخدم «التركيبة الاحترافية» بدلاً منه.";
     status.className = "status err"; return;
   }
   stopPlayback(true);
@@ -1855,7 +1854,7 @@ function buildHyperframesHTML(){
   var audioNote = audioName ? "" :
 '    <!-- لإضافة التعليق الصوتي: ضع ملف الصوت بجانب هذا الملف ثم أضف عنصراً:\n         <audio src="narration.mp3" data-start="0" data-duration="' + total.toFixed(2) + '" data-track-index="1"></audio> -->\n';
   return '<!doctype html>\n' +
-'<!--\n  تركيبة HyperFrames — «' + escHtml(project.title) + '»\n' +
+'<!--\n  التركيبة الاحترافية — «' + escHtml(project.title) + '»\n' +
 '  أُنتجت من «استوديو الفيديو التعليمي والديني – غلوج يوسف»\n' +
 '  للمعاينة:  npx hyperframes preview\n' +
 '  للفحص:     npx hyperframes lint\n' +
