@@ -103,6 +103,8 @@
       .tbtn.primary{ background:var(--brand); border-color:var(--brand); color:#fff; }
       .tbtn svg{ width:18px; height:18px; flex:0 0 18px; }
       .time-label{ font-variant-numeric:tabular-nums; color:var(--muted); font-weight:700; font-size:.92rem; direction:ltr; unicode-bidi:embed; }
+      .voice-line{ margin-top:8px; font-size:.85rem; font-weight:700; color:var(--muted); }
+      .voice-line.warn{ color:var(--danger); }
       .segments{ display:flex; gap:4px; margin-top:10px; }
       .seg{
         height:34px; border-radius:8px; border:1px solid var(--line); background:var(--surface2);
@@ -695,6 +697,7 @@ img,svg,canvas,video{max-width:100%}
               </button>
               <span class="time-label" id="timeLabel">٠:٠٠ / ٠:٠٠</span>
             </div>
+            <div class="voice-line" id="voiceLine" hidden></div>
             <div class="segments" id="segments"></div>
             <div class="stats" id="stats"></div>
             <div class="migrate-banner" id="migrateBanner" hidden></div>
@@ -792,6 +795,23 @@ img,svg,canvas,video{max-width:100%}
               <input type="checkbox" id="fTts" />
               تعليق صوتي حي بصوت الجهاز أثناء المعاينة (عربي)
             </label>
+            <div class="field">
+              <label for="voiceSel">صوت الراوي العربي</label>
+              <select id="voiceSel"></select>
+              <div class="add-row" style="margin-top:8px">
+                <button class="btn" type="button" id="voiceTestBtn">جرّب الصوت</button>
+                <span class="status" id="voiceStatus"></span>
+              </div>
+              <div class="hint">يُستعمل الصوت العربي المختار هنا فقط — لن يُنطق التعليق أبداً بصوت غير عربي، فإذا لم يوجد صوت عربي مثبّت في الجهاز يتوقف التعليق بدل أن يقرأه الصوت الافتراضي للجهاز بلغة أخرى.</div>
+              <div class="note" id="noArabicVoiceNote" hidden>
+                <b>لا يوجد صوت عربي مثبّت في هذا الجهاز</b> — التعليق الصوتي متوقف حتى تثبيت صوت عربي. لتثبيته:
+                <ol>
+                  <li>افتح تطبيق «تحويل النص إلى كلام من Google» في هاتفك (أو: الإعدادات ← إمكانية الوصول ← تحويل النص إلى كلام).</li>
+                  <li>اختر «تثبيت بيانات الصوت» ثم نزّل «العربية (السعودية)» أو «العربية (مصر)».</li>
+                  <li>أعد فتح الاستوديو، وسيظهر الصوت العربي في القائمة أعلاه لتختاره وتجرّبه.</li>
+                </ol>
+              </div>
+            </div>
             <label class="checkline">
               <input type="checkbox" id="fNoMusic" />
               بدون موسيقى — أصوات المكان فقط (للمحتوى الديني)
@@ -2500,15 +2520,75 @@ function sceneAt(t){
   }
   return { idx:0, lt:0, start:0 };
 }
+/* ================= صوت الراوي العربي =================
+   قاعدة صارمة: لا يُنطق التعليق إلا بصوت عربي مثبّت في الجهاز (lang يبدأ بـ ar).
+   إن لم يوجد صوت عربي لا يُشغَّل أي نطق إطلاقاً — فاستخدام الصوت الافتراضي للجهاز
+   يجعله يقرأ العربية بنطق لغة أخرى فيبدو الكلام أجنبياً. يُحفظ اختيار المستخدم
+   على جهازه فقط (gvs_voice_v1) ولا يدخل ملفات المشروع ولا النسخ الاحتياطية. */
+var LS_VOICE = "gvs_voice_v1";
+var cachedVoices = [];
+function refreshVoices(){
+  if (!("speechSynthesis" in window)) { cachedVoices = []; return cachedVoices; }
+  try { cachedVoices = speechSynthesis.getVoices() || []; } catch(e){ cachedVoices = []; }
+  return cachedVoices;
+}
+function arabicVoices(){
+  return refreshVoices().filter(function(v){ return /^ar/i.test(v.lang || ""); });
+}
+function chosenVoice(){
+  var ars = arabicVoices();
+  if (!ars.length) return null;
+  var saved = "";
+  try { saved = localStorage.getItem(LS_VOICE) || ""; } catch(e){}
+  for (var i=0;i<ars.length;i++){ if (ars[i].name === saved) return ars[i]; }
+  return ars[0];
+}
+function updateVoiceLine(){
+  var line = $("voiceLine"); if (!line) return;
+  if (!project.tts){ line.hidden = true; return; }
+  var v = chosenVoice();
+  line.hidden = false;
+  if (v){
+    line.textContent = "صوت الراوي: " + v.name + " (" + v.lang + ")";
+    line.classList.remove("warn");
+  } else {
+    line.textContent = "تنبيه: لا يوجد صوت عربي مثبّت في هذا الجهاز — التعليق الصوتي متوقّف، ولن يُستخدم أي صوت غير عربي. ثبّت صوتاً عربياً من قسم الصوت في الإعدادات.";
+    line.classList.add("warn");
+  }
+}
+function renderVoiceUI(){
+  var sel = $("voiceSel"); if (!sel) return;
+  var ars = arabicVoices();
+  var cur = chosenVoice();
+  sel.innerHTML = "";
+  if (!ars.length){
+    var o = document.createElement("option");
+    o.textContent = "لا يوجد صوت عربي مثبّت في هذا الجهاز";
+    sel.appendChild(o);
+    sel.disabled = true;
+  } else {
+    sel.disabled = false;
+    ars.forEach(function(v){
+      var op = document.createElement("option");
+      op.value = v.name;
+      op.textContent = v.name + " — " + v.lang;
+      sel.appendChild(op);
+    });
+    if (cur) sel.value = cur.name;
+  }
+  var note = $("noArabicVoiceNote"); if (note) note.hidden = !!ars.length;
+  var tb = $("voiceTestBtn"); if (tb) tb.disabled = !ars.length;
+  updateVoiceLine();
+}
 function speakScene(scene){
   if (!project.tts || !("speechSynthesis" in window)) return;
+  var v = chosenVoice();
+  if (!v){ updateVoiceLine(); return; } /* لا نطق أبداً بصوت غير عربي */
   try {
     speechSynthesis.cancel();
     var text = scene.title + ". " + (scene.body || "") + ". " + (scene.points || []).join(". ");
     var u = new SpeechSynthesisUtterance(text);
-    u.lang = "ar-SA"; u.rate = +project.rate || 1;
-    var voices = speechSynthesis.getVoices();
-    for (var i=0;i<voices.length;i++){ if (/^ar/i.test(voices[i].lang)){ u.voice = voices[i]; break; } }
+    u.voice = v; u.lang = v.lang || "ar-SA"; u.rate = +project.rate || 1;
     speechSynthesis.speak(u);
   } catch(e){}
 }
@@ -2986,6 +3066,7 @@ function renderSettings(){
   $("fChannel").value = project.channel;
   $("fFont").value = project.font;
   $("fTts").checked = !!project.tts;
+  renderVoiceUI();
   $("fNoMusic").checked = !!project.noMusic;
   $("capOn").checked = !!project.captions.on;
   $("capStyle").value = project.captions.style || "karaoke";
@@ -3036,7 +3117,7 @@ document.querySelectorAll("#modeCtl button").forEach(function(b){
 $("fTitle").addEventListener("input", function(){ project.title = this.value; markDirty(); });
 $("fChannel").addEventListener("input", function(){ project.channel = this.value; markDirty(); if(!playing) renderPoster(); });
 $("fFont").addEventListener("change", function(){ project.font = this.value; if(!playing) renderPoster(); });
-$("fTts").addEventListener("change", function(){ project.tts = this.checked; if(!this.checked) stopSpeech(); });
+$("fTts").addEventListener("change", function(){ project.tts = this.checked; if(!this.checked) stopSpeech(); updateVoiceLine(); });
 $("fRate").addEventListener("change", function(){ project.rate = parseFloat(this.value); });
 document.querySelectorAll("#ratioCtl button").forEach(function(b){
   b.addEventListener("click", function(){
@@ -3127,7 +3208,34 @@ $("videoFile").addEventListener("change", function(){
   this.value = "";
 });
 window.addEventListener("resize", fitStageFont);
-if ("speechSynthesis" in window){ speechSynthesis.onvoiceschanged = function(){}; }
+if ("speechSynthesis" in window){
+  refreshVoices();
+  /* الأصوات قد تُحمَّل بعد فتح الصفحة: حدّث القائمة والمنتقي كلما تغيّرت، ولا تعتمد الافتراضي أبداً */
+  speechSynthesis.onvoiceschanged = function(){ refreshVoices(); renderVoiceUI(); };
+}
+$("voiceSel").addEventListener("change", function(){
+  try { localStorage.setItem(LS_VOICE, this.value); } catch(e){}
+  var st = $("voiceStatus");
+  if (st){ st.textContent = ""; st.className = "status"; }
+  updateVoiceLine();
+});
+$("voiceTestBtn").addEventListener("click", function(){
+  var st = $("voiceStatus");
+  var v = chosenVoice();
+  if (!v){
+    if (st){ st.textContent = "لا يوجد صوت عربي مثبّت في هذا الجهاز — ثبّت صوتاً عربياً أولاً (الخطوات بالأسفل)."; st.className = "status err"; }
+    return;
+  }
+  try {
+    speechSynthesis.cancel();
+    var u = new SpeechSynthesisUtterance("السلام عليكم، هذا صوت الراوي العربي.");
+    u.voice = v; u.lang = v.lang || "ar-SA"; u.rate = +project.rate || 1;
+    speechSynthesis.speak(u);
+    if (st){ st.textContent = "يُشغَّل الآن بصوت: " + v.name; st.className = "status ok"; }
+  } catch(e){
+    if (st){ st.textContent = "تعذّر تشغيل الصوت على هذا الجهاز."; st.className = "status err"; }
+  }
+});
 
 /* ================= القوالب ================= */
 function renderTemplates(){
@@ -5827,15 +5935,13 @@ function kbBind(){
     var box = kb$("kbAnswer");
     if (!box || box.hidden || !box.textContent.trim()) { kbSetStatus(st, "لا جواب بعد لقراءته — اسأل أولاً أو لخّص المصادر.", "err"); return; }
     if (!("speechSynthesis" in window)) { kbSetStatus(st, "القراءة الصوتية غير متوفرة في هذا المتصفح.", "err"); return; }
+    var v = (typeof chosenVoice === "function") ? chosenVoice() : null;
+    if (!v){ kbSetStatus(st, "لا يوجد صوت عربي مثبّت في هذا الجهاز — القراءة الصوتية متوقفة حتى تثبيت صوت عربي (من قسم الصوت في إعدادات الاستوديو).", "err"); return; }
     try { speechSynthesis.cancel(); } catch(e){}
     var u = new SpeechSynthesisUtterance(box.textContent);
-    u.lang = "ar-SA"; u.rate = 1;
-    try {
-      var vs = speechSynthesis.getVoices() || [];
-      for (var i = 0; i < vs.length; i++){ if ((vs[i].lang || "").toLowerCase().indexOf("ar") === 0) { u.voice = vs[i]; break; } }
-    } catch(e){}
+    u.voice = v; u.lang = v.lang || "ar-SA"; u.rate = 1;
     speechSynthesis.speak(u);
-    kbSetStatus(st, "تُقرأ الإجابة الآن بصوت الجهاز…", "ok");
+    kbSetStatus(st, "تُقرأ الإجابة الآن بصوت: " + v.name, "ok");
   });
   var stopBtn = kb$("kbStopReadBtn");
   if (stopBtn) stopBtn.addEventListener("click", function(){
