@@ -6,13 +6,19 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="data:," />
     <title>استوديو الفيديو التعليمي والديني – غلوج يوسف</title>
+    <meta name="description" content="أنشئ فيديوهات تعليمية ودينية بمشاهد وكابشن وصوت من هاتفك — استوديو مجاني بلا حساب للأستاذ غلوج يوسف." />
+    <meta property="og:title" content="استوديو الفيديو التعليمي والديني – غلوج يوسف" />
+    <meta property="og:description" content="أنشئ فيديوهات تعليمية ودينية بمشاهد وكابشن وصوت من هاتفك — استوديو مجاني بلا حساب للأستاذ غلوج يوسف." />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="ar_DZ" />
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "استوديو الفيديو التعليمي والديني – غلوج يوسف", "description": "أنشئ فيديوهات تعليمية ودينية بمشاهد وكابشن وصوت من هاتفك — استوديو مجاني بلا حساب للأستاذ غلوج يوسف.", "inLanguage": "ar", "applicationCategory": "EducationalApplication", "operatingSystem": "Web", "author": {"@type": "Person", "name": "الأستاذ غلوج يوسف"}}</script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
     <style>
       :root{
         --bg:#f3f4f1; --surface:#ffffff; --surface2:#eceee9; --ink:#1c2420; --muted:#5d6a62;
-        --line:#dde2dc; --brand:#166534; --brand-dark:#14532d; --gold:#a97b12; --gold-soft:#f3e9cd;
+        --line:#dde2dc; --brand:#166534; --brand-dark:#14532d; --gold:#7a5c00; --gold-soft:#f3e9cd;
         --danger:#b3261e; --ok:#166534;
         --shadow:0 10px 30px rgba(20,40,28,.10);
       }
@@ -490,6 +496,17 @@
         .cmd-row{ grid-template-columns:1fr; }
         .cmd-row .btn{ justify-content:center; }
       }
+    
+/* ===== مجموعة A: انتقالات وعناصر واجهة أصلية + حماية الهاتف ===== */
+body{overflow-x:hidden}
+img,svg,canvas,video{max-width:100%}
+.btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.card{transition:transform .2s ease,box-shadow .2s ease}
+.card:hover{transform:translateY(-2px)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#kbAnswer{white-space:pre-wrap}
+#imgEditCanvas{max-width:100%}
     </style>
   </head>
   <body>
@@ -846,6 +863,8 @@
               فيعرضها لك ملف MP4 حقيقياً بجودة 1080×1920 مع دمج الصوت داخل الملف.
               <div class="add-row" style="margin-top:9px">
                 <button class="btn gold" type="button" id="promptJumpBtn">برومبت → فيديو: الصق كلامك فقط</button>
+                <button class="btn" type="button" id="kbJumpBtn">دفتر المعرفة</button>
+                <button class="btn" type="button" id="imgJumpBtn">استوديو الصور</button>
               </div>
             </div>
           </div>
@@ -857,7 +876,7 @@
         <div class="sec-head">
           <span class="sec-num">٢</span>
           <div>
-            <h2>برومبت → فيديو: الصق كلامك فقط</h2>
+            <h2>برومبت إلى فيديو: الصق كلامك فقط</h2>
             <p>اكتب الفكرة، أو ارفع برومبتاً جاهزاً أو ملفات نصية أو صوراً — فيتولّد البرومبت والمشاهد جاهزة للتحرير والتصدير.</p>
           </div>
         </div>
@@ -1062,9 +1081,158 @@
         <div id="usersList"></div>
       </section>
 
+        <!-- ============ ٩) دفتر المعرفة ============ -->
+        <section class="card" id="kbSection">
+          <div class="sec-head">
+            <span class="sec-num">٩</span>
+            <div>
+              <h2>دفتر المعرفة</h2>
+              <p>اسأل مصادرك أنت: أضف نصوصًا أو ملفات أو روابط، فيجيبك Gemini من مصادرك فقط مع ذكر المصدر، ويلخّصها لك، ويقرأ الجواب صوتيًا. يعمل بمفتاح Gemini المحفوظ على جهازك (النماذج النصية المجانية) — لا مفتاح جديد ولا خدمة خارجية.</p>
+            </div>
+          </div>
+          <div class="note"><b>مصادرك محفوظة على هذا الجهاز فقط.</b> الإجابة مؤسسة على مصادرك وحدها؛ وإن لم تكن الإجابة فيها يقول لك ذلك صراحة بدل التخمين.</div>
+          <h3 style="margin-top:14px">١) المصادر</h3>
+          <div class="field">
+            <label for="kbSrcTitle">عنوان المصدر (اختياري)</label>
+            <input type="text" id="kbSrcTitle" placeholder="مثال: درس الكسور — السنة الثالثة" />
+          </div>
+          <div class="field">
+            <label for="kbSrcText">الصق نص المصدر هنا</label>
+            <textarea id="kbSrcText" rows="4" placeholder="الصق نص الدرس أو المقال أو الحديث مع مصدره…"></textarea>
+          </div>
+          <div class="add-row">
+            <button class="btn primary" type="button" id="kbAddSrcBtn">أضف هذا النص كمصدر</button>
+            <label class="btn" for="kbSrcFile" style="cursor:pointer">رفع ملفات نصية (.txt / .md / .csv)</label>
+            <input type="file" id="kbSrcFile" accept=".txt,.md,.csv,.srt" multiple hidden />
+          </div>
+          <div class="field" style="margin-top:10px">
+            <label for="kbSrcUrl">أو رابط صفحة لجلب نصها</label>
+            <input type="url" id="kbSrcUrl" dir="ltr" style="text-align:left" placeholder="https://…" />
+          </div>
+          <div class="add-row">
+            <button class="btn" type="button" id="kbFetchUrlBtn">جلب نص الرابط كمصدر</button>
+            <span class="status" id="kbSrcStatus"></span>
+          </div>
+          <p class="hint">قد تمنع بعض المواقع الجلب المباشر من المتصفح؛ عندها انسخ النص من الصفحة والصقه في الخانة أعلاه.</p>
+          <div id="kbSrcList" style="margin-top:10px"></div>
+          <h3 style="margin-top:16px">٢) اسأل مصادرك</h3>
+          <div class="field">
+            <label for="kbQuestion">سؤالك</label>
+            <input type="text" id="kbQuestion" placeholder="مثال: ما تعريف الكسر؟" />
+          </div>
+          <div class="add-row">
+            <button class="btn primary" type="button" id="kbAskBtn">اسأل من المصادر</button>
+            <button class="btn" type="button" id="kbSummaryBtn">لخّص المصادر</button>
+            <span class="status" id="kbStatus"></span>
+          </div>
+          <div id="kbAnswer" class="note" style="margin-top:12px;white-space:pre-wrap" hidden></div>
+          <div class="add-row" style="margin-top:10px">
+            <button class="btn" type="button" id="kbReadBtn">اقرأ الجواب صوتيًا</button>
+            <button class="btn" type="button" id="kbStopReadBtn">إيقاف القراءة</button>
+          </div>
+          <p class="hint">القراءة الصوتية بصوت جهازك (إن توفر صوت عربي) وتعمل دون إنترنت بعد وصول الجواب. الأسئلة والأجوبة والملخصات مجانية ضمن الطبقة المجانية لمفتاح Gemini النصي على جهازك.</p>
+          
+        </section>
+        <!-- ============ ١٠) استوديو الصور ============ -->
+        <section class="card" id="imgSection">
+          <div class="sec-head">
+            <span class="sec-num">١٠</span>
+            <div>
+              <h2>استوديو الصور</h2>
+              <p>ولّد صورًا أو عدّل صورة موجودة بنماذج Gemini للصور، أو حرّر صورك مجانًا دون إنترنت بمحرر Canvas المدمج.</p>
+            </div>
+          </div>
+          <div class="note" style="border:2px solid var(--danger)"><b>تنبيه مهم — التوليد ليس مجانيًا:</b> توليد الصور عبر Gemini مدفوع ويحتاج مشروع Google مفعّلة فيه الفوترة. التكلفة التقديرية <b>~$0.0336 للصورة الواحدة</b> (صورة واحدة في كل توليد). إن لم تكن الفوترة مفعّلة سيتوقف التوليد برسالة واضحة ولن يُخصم منك شيء.</div>
+          <h3 style="margin-top:14px">١) توليد صورة أو تعديلها</h3>
+          <div class="field">
+            <label for="imgPrompt">وصف الصورة (بالعربية أو الإنجليزية)</label>
+            <textarea id="imgPrompt" rows="3" placeholder="مثال: رسم تعليمي بسيط لطفل يقرأ كتابًا تحت شجرة، ألوان هادئة، خلفية بيضاء"></textarea>
+          </div>
+          <div class="add-row">
+            <div class="field" style="flex:1;min-width:140px">
+              <label for="imgAspect">نسبة الأبعاد</label>
+              <select id="imgAspect">
+                <option value="1:1">مربعة 1:1</option>
+                <option value="9:16">عمودية 9:16</option>
+                <option value="16:9">أفقية 16:9</option>
+              </select>
+            </div>
+            <div class="field" style="flex:1;min-width:140px">
+              <label for="imgProvider">المزوّد</label>
+              <select id="imgProvider">
+                <option value="gemini">Gemini للصور (مدفوع — فوترة Google)</option>
+                <option value="openai">OpenAI ‏GPT-Image-2.5‏ (مدفوع)</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="imgBaseFile">صورة للتعديل (اختياري — اتركها فارغة لتوليد صورة جديدة)</label>
+            <input type="file" id="imgBaseFile" accept="image/*" />
+          </div>
+          <div class="field" style="border:1px dashed var(--line);border-radius:11px;padding:10px 12px">
+            <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="imgOaiEnable" /> تفعيل OpenAI (مدفوع — اختياري)</label>
+            <label for="imgOaiKey" style="margin-top:8px">مفتاح OpenAI — مدفوع (لنموذج GPT-Image-2.5 فقط؛ النموذج السابق gpt-image-1 مغلق)</label>
+            <input type="password" id="imgOaiKey" dir="ltr" style="text-align:left" placeholder="sk-…" autocomplete="off" disabled />
+            <p class="hint">معطّل افتراضيًا. المفتاح يُحفظ على هذا الجهاز فقط ويُرسل إلى OpenAI عند التوليد فقط؛ التكلفة حسب أسعار OpenAI لحسابك.</p>
+          </div>
+          <div class="add-row">
+            <button class="btn gold" type="button" id="imgGenBtn">ولّد الصورة — التكلفة التقديرية ~$0.0336</button>
+            <span class="status" id="imgStatus"></span>
+          </div>
+          <div id="imgBillingBox" class="note" style="border:2px solid var(--danger);margin-top:12px" hidden>
+            <b>التوليد متوقف حاليًا.</b> <span id="imgBillingText"></span><br />
+            فعّل الفوترة في مشروع Google Cloud (أو فعّل واجهة Gemini API للمشروع) ثم أعد المحاولة. لم يُخصم منك شيء عن هذه المحاولة.
+          </div>
+          <div id="imgResult" style="margin-top:12px" hidden>
+            <img id="imgResultImg" alt="الصورة المولّدة في استوديو الصور" style="max-width:100%;border-radius:12px;border:1px solid var(--line)" />
+            <div class="add-row" style="margin-top:10px">
+              <a class="btn primary" id="imgDownload" download="صورة-الاستوديو.png" href="#">تنزيل الصورة (PNG)</a>
+              <span class="status" id="imgCountLine">صُوَر مولَّدة هذه الجلسة: 0 — التكلفة التقديرية الإجمالية (Gemini): ~$0.00</span>
+            </div>
+          </div>
+          <h3 style="margin-top:18px">٢) محرر الصور المجاني — دون إنترنت ودون مفتاح</h3>
+          <p class="hint">ارفع صورة وحرّرها على جهازك: فلاتر، قص بنِسَب جاهزة، نص فوق الصورة، وأشكال. كل شيء يعمل دون إنترنت ودون أي مفتاح.</p>
+          <div class="add-row">
+            <label class="btn" for="imgEditFile" style="cursor:pointer">رفع صورة للتحرير</label>
+            <input type="file" id="imgEditFile" accept="image/*" hidden />
+            <button class="btn primary" type="button" id="imgDownloadPngBtn">تنزيل PNG</button>
+            <span class="status" id="imgEditStatus"></span>
+          </div>
+          <canvas id="imgEditCanvas" style="max-width:100%;border:1px solid var(--line);border-radius:12px;background:#fff;margin-top:10px"></canvas>
+          <div class="add-row" style="margin-top:10px;flex-wrap:wrap">
+            <button class="btn" type="button" data-imgfilter="none">الأصل</button>
+            <button class="btn" type="button" data-imgfilter="gray">رمادي</button>
+            <button class="btn" type="button" data-imgfilter="sepia">بني داكن (سيبيا)</button>
+            <button class="btn" type="button" data-imgfilter="bright">سطوع +</button>
+            <button class="btn" type="button" data-imgfilter="contrast">تباين +</button>
+            <button class="btn" type="button" data-imgfilter="blur">ضبابية</button>
+          </div>
+          <div class="add-row" style="margin-top:10px;flex-wrap:wrap">
+            <span class="hint">قص بنسبة:</span>
+            <button class="btn" type="button" data-imgcrop="1:1">1:1</button>
+            <button class="btn" type="button" data-imgcrop="4:3">4:3</button>
+            <button class="btn" type="button" data-imgcrop="16:9">16:9</button>
+            <button class="btn" type="button" data-imgcrop="9:16">9:16</button>
+          </div>
+          <div class="add-row" style="margin-top:10px">
+            <input type="text" id="imgOverlayText" placeholder="نص فوق الصورة…" style="flex:2;min-width:160px" />
+            <button class="btn" type="button" id="imgAddTextBtn">أضف النص</button>
+          </div>
+          <div class="add-row" style="margin-top:10px">
+            <select id="imgShapeSel" style="flex:1;min-width:120px">
+              <option value="rect">مستطيل</option>
+              <option value="circle">دائرة</option>
+              <option value="arrow">سهم</option>
+            </select>
+            <input type="color" id="imgShapeColor" value="#b3261e" title="لون الشكل" />
+            <button class="btn" type="button" id="imgAddShapeBtn">أضف الشكل</button>
+          </div>
+        </section>
       <footer class="credit">
         إعداد وتصميم: <b>الأستاذ غلوج يوسف</b> — ناظر التعليم الابتدائي<br />
         مدرسة 08 ماي 45 أولاد رشاش — ولاية خنشلة
+      <br />
+        <span>من إعداد الأستاذ غلوج يوسف ناظر التعليم الابتدائي مدرسة 08 ماي 45 أولاد رشاش ولاية خنشلة جميع الحقوق محفوظة 2026</span>
       </footer>
     </main>
 
@@ -5444,5 +5612,583 @@ renderRepo();
 /* تحديث الموجة عند فتح الصفحة */
 drawWave(0);
 </script>
+<script>
+/* ================= دفتر المعرفة (مدمج — مجموعة A) =================
+   يعمل بمفتاح Gemini المحفوظ أصلاً على الجهاز (حقل gemKey) ونفس نمط
+   الاستدعاء في الملف: ترويسة X-Goog-Api-Key فقط + نماذج نصية مجانية
+   + مهلة 30 ثانية. لا مفتاح جديد ولا خدمة خارجية. المفتاح لا يُحفظ
+   هنا ولا يدخل أي نسخة احتياطية؛ المصادر وحدها تُحفظ محلياً. */
+(function(){
+"use strict";
+function kb$(id){ return document.getElementById(id); }
+function kbEsc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+var KB_LS = "gvs_kb_video_v1";
+var KB_MODELS = ["gemini-3.8-flash", "gemini-3.5-flash-lite", "gemini-2.5-flash", "gemini-2.0-flash", "gemini-flash-latest"];
+function kbGetKey(){
+  var el = kb$("gemKey");
+  var k = el ? el.value.trim() : "";
+  if (!k) { try { k = localStorage.getItem("gvs_gem_key") || ""; } catch(e){} }
+  return k;
+}
+function kbSetStatus(el, msg, kind){
+  if (!el) return;
+  el.textContent = msg || "";
+  el.className = "status" + (kind === "ok" ? " ok" : kind === "err" ? " err" : "");
+}
+/* استدعاء نصي عام عبر Gemini — نفس نمط الملف الأصلي */
+function kbGeminiText(prompt){
+  var key = kbGetKey();
+  if (!key) return Promise.reject(new Error("NO_KEY"));
+  function tryModel(mi){
+    if (mi >= KB_MODELS.length) return Promise.reject(new Error("ALL_MODELS_FAILED"));
+    var ctrl = new AbortController();
+    var to = setTimeout(function(){ ctrl.abort(); }, 30000);
+    return fetch("https://generativelanguage.googleapis.com/v1beta/models/" + KB_MODELS[mi] + ":generateContent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key },
+      body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { temperature: 0.3 } }),
+      signal: ctrl.signal
+    }).then(function(r){
+      clearTimeout(to);
+      if (r.status === 401 || r.status === 403) throw new Error("KEY_REJECTED");
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    }).then(function(d){
+      var txt = d && d.candidates && d.candidates[0] && d.candidates[0].content &&
+        d.candidates[0].content.parts && d.candidates[0].content.parts[0] &&
+        d.candidates[0].content.parts[0].text;
+      if (!txt) throw new Error("EMPTY");
+      return txt;
+    }).catch(function(err){
+      clearTimeout(to);
+      if (err && (err.message === "KEY_REJECTED" || err.message === "NO_KEY")) throw err;
+      return tryModel(mi + 1);
+    });
+  }
+  return tryModel(0);
+}
+/* ---------- المصادر ---------- */
+function kbLoadSources(){
+  try { return JSON.parse(localStorage.getItem(KB_LS) || "[]"); } catch(e){ return []; }
+}
+function kbSaveSources(list){
+  try { localStorage.setItem(KB_LS, JSON.stringify(list)); } catch(e){}
+}
+function kbRenderSources(){
+  var box = kb$("kbSrcList"); if (!box) return;
+  var list = kbLoadSources();
+  if (!list.length) { box.innerHTML = '<p class="hint">لا مصادر بعد — أضف مصدرًا واحدًا على الأقل.</p>'; return; }
+  var html = "";
+  list.forEach(function(s, i){
+    html += '<div class="note" style="margin-bottom:8px"><b>مصدر ' + (i+1) + ' — ' + kbEsc(s.t || ("مصدر " + (i+1))) + '</b> ' +
+      '<span class="hint">(' + (s.x || "").length + ' حرفًا)</span> ' +
+      '<button class="btn" type="button" data-kbdel="' + i + '">حذف</button><br />' +
+      '<span class="hint">' + kbEsc((s.x || "").slice(0, 160)) + ((s.x || "").length > 160 ? "…" : "") + '</span></div>';
+  });
+  box.innerHTML = html;
+  var btns = box.querySelectorAll("[data-kbdel]");
+  for (var i = 0; i < btns.length; i++){
+    btns[i].addEventListener("click", function(){
+      var idx = parseInt(this.getAttribute("data-kbdel"), 10);
+      var l = kbLoadSources(); l.splice(idx, 1); kbSaveSources(l); kbRenderSources();
+    });
+  }
+}
+function kbAddSource(title, text, statusEl){
+  text = (text || "").trim();
+  if (!text) { kbSetStatus(statusEl, "النص فارغ — الصق نصًا أولاً.", "err"); return false; }
+  if (text.length > 60000) text = text.slice(0, 60000);
+  var list = kbLoadSources();
+  list.push({ t: (title || "").trim() || ("مصدر " + (list.length + 1)), x: text });
+  kbSaveSources(list); kbRenderSources();
+  kbSetStatus(statusEl, "أُضيف المصدر (" + text.length + " حرفًا). مجموع المصادر: " + list.length + ".", "ok");
+  return true;
+}
+function kbSourcesContext(maxChars){
+  var list = kbLoadSources();
+  var parts = [];
+  var total = 0;
+  for (var i = 0; i < list.length; i++){
+    var chunk = "[مصدر " + (i+1) + " — " + (list[i].t || "") + "]\n" + (list[i].x || "");
+    if (total + chunk.length > maxChars) chunk = chunk.slice(0, Math.max(0, maxChars - total));
+    parts.push(chunk);
+    total += chunk.length;
+    if (total >= maxChars) break;
+  }
+  return { text: parts.join("\n\n"), count: list.length, truncated: total >= maxChars };
+}
+function kbNeedSourcesAndKey(st){
+  if (!kbLoadSources().length) { kbSetStatus(st, "أضف مصدرًا واحدًا على الأقل أولاً.", "err"); return false; }
+  if (!kbGetKey()) { kbSetStatus(st, "أدخل مفتاح Gemini في قسم الإعدادات أولاً ثم احفظه على الجهاز.", "err"); return false; }
+  return true;
+}
+function kbShowAnswer(text){
+  var box = kb$("kbAnswer"); if (!box) return;
+  box.hidden = false;
+  box.textContent = text;
+  box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function kbErrMsg(err){
+  if (err && err.message === "NO_KEY") return "أدخل مفتاح Gemini في قسم الإعدادات أولاً ثم احفظه على الجهاز.";
+  if (err && err.message === "KEY_REJECTED") return "رفض Google المفتاح (غير صالح أو بلا صلاحية) — تحقق منه في قسم الإعدادات.";
+  if (err && err.name === "AbortError") return "انتهت المهلة (30 ثانية) — تحقق من الاتصال ثم أعد المحاولة.";
+  return "تعذّر الاتصال بـ Gemini — تحقق من المفتاح والإنترنت ثم أعد المحاولة.";
+}
+function kbBind(){
+  if (!kb$("kbSection")) return;
+  kbRenderSources();
+  var addBtn = kb$("kbAddSrcBtn");
+  if (addBtn) addBtn.addEventListener("click", function(){
+    if (kbAddSource(kb$("kbSrcTitle").value, kb$("kbSrcText").value, kb$("kbSrcStatus"))){
+      kb$("kbSrcText").value = ""; kb$("kbSrcTitle").value = "";
+    }
+  });
+  var fileEl = kb$("kbSrcFile");
+  if (fileEl) fileEl.addEventListener("change", function(){
+    var files = fileEl.files || [];
+    if (!files.length) return;
+    var st = kb$("kbSrcStatus");
+    var pending = files.length;
+    for (var i = 0; i < files.length; i++){
+      (function(f){
+        var rd = new FileReader();
+        rd.onload = function(){
+          kbAddSource(f.name, String(rd.result || ""), st);
+          pending--;
+          if (!pending) kbSetStatus(st, "اكتمل رفع الملفات. مجموع المصادر: " + kbLoadSources().length + ".", "ok");
+        };
+        rd.onerror = function(){ pending--; if (!pending) kbSetStatus(st, "تعذّر قراءة أحد الملفات.", "err"); };
+        rd.readAsText(f);
+      })(files[i]);
+    }
+    fileEl.value = "";
+  });
+  var fetchBtn = kb$("kbFetchUrlBtn");
+  if (fetchBtn) fetchBtn.addEventListener("click", function(){
+    var url = (kb$("kbSrcUrl").value || "").trim();
+    var st = kb$("kbSrcStatus");
+    if (!url || !/^https?:\/\//i.test(url)) { kbSetStatus(st, "أدخل رابطًا صحيحًا يبدأ بـ http أو https.", "err"); return; }
+    kbSetStatus(st, "جارٍ جلب نص الرابط…", "");
+    var ctrl = new AbortController();
+    var to = setTimeout(function(){ ctrl.abort(); }, 20000);
+    fetch(url, { signal: ctrl.signal }).then(function(r){
+      clearTimeout(to);
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function(txt){
+      var clean = txt;
+      if (/^\s*</.test(txt) || /<html/i.test(txt)) {
+        clean = txt.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " ")
+          .replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&amp;/g, "&")
+          .replace(/\s+/g, " ").trim();
+      }
+      if (clean.length > 20000) clean = clean.slice(0, 20000);
+      if (clean.length < 50) throw new Error("SHORT");
+      kbAddSource(url, clean, st);
+      kb$("kbSrcUrl").value = "";
+    }).catch(function(){
+      clearTimeout(to);
+      kbSetStatus(st, "تعذّر جلب الرابط مباشرة (قد يمنع الموقع ذلك) — انسخ النص من الصفحة والصقه في خانة النص أعلاه.", "err");
+    });
+  });
+  var askBtn = kb$("kbAskBtn");
+  if (askBtn) askBtn.addEventListener("click", function(){
+    var st = kb$("kbStatus");
+    if (!kbNeedSourcesAndKey(st)) return;
+    var q = (kb$("kbQuestion").value || "").trim();
+    if (!q) { kbSetStatus(st, "اكتب سؤالك أولاً.", "err"); return; }
+    kbSetStatus(st, "جارٍ البحث في مصادرك…", "");
+    var ctx = kbSourcesContext(12000);
+    var prompt = "أنت مساعد تعليمي يجيب بالعربية اعتمادًا على المصادر التالية فقط، ولا تستخدم أي معلومة من خارجها.\n\n" +
+      ctx.text + "\n\nالسؤال: " + q + "\n\nتعليمات الإجابة:\n" +
+      "- أجب من المصادر فقط، وبعد كل معلومة اذكر رقم مصدرها بهذا الشكل: [مصدر 1] أو [مصدر 2].\n" +
+      "- إن لم تكن الإجابة موجودة في المصادر فقل صراحة: «لا توجد إجابة في المصادر المضافة» ولا تخمّن.\n" +
+      "- اجعل الإجابة واضحة ومختصرة ومناسبة لتلميذ ابتدائي عند الحاجة.";
+    kbGeminiText(prompt).then(function(txt){
+      kbShowAnswer(txt);
+      kbSetStatus(st, "تمت الإجابة من " + ctx.count + " مصدرًا" + (ctx.truncated ? " (اقتُطع جزء من المصادر لطولها)" : "") + ".", "ok");
+    }).catch(function(err){ kbSetStatus(st, kbErrMsg(err), "err"); });
+  });
+  var sumBtn = kb$("kbSummaryBtn");
+  if (sumBtn) sumBtn.addEventListener("click", function(){
+    var st = kb$("kbStatus");
+    if (!kbNeedSourcesAndKey(st)) return;
+    kbSetStatus(st, "جارٍ تلخيص مصادرك…", "");
+    var ctx = kbSourcesContext(12000);
+    var prompt = "لخّص المصادر التالية بالعربية في نقاط واضحة ومرتبة، دون إضافة أي معلومة من خارجها، واذكر رقم المصدر بعد كل نقطة مهمة بهذا الشكل: [مصدر 1].\n\n" + ctx.text;
+    kbGeminiText(prompt).then(function(txt){
+      kbShowAnswer("ملخص المصادر:\n" + txt);
+      kbSetStatus(st, "تم التلخيص من " + ctx.count + " مصدرًا.", "ok");
+    }).catch(function(err){ kbSetStatus(st, kbErrMsg(err), "err"); });
+  });
+  var readBtn = kb$("kbReadBtn");
+  if (readBtn) readBtn.addEventListener("click", function(){
+    var st = kb$("kbStatus");
+    var box = kb$("kbAnswer");
+    if (!box || box.hidden || !box.textContent.trim()) { kbSetStatus(st, "لا جواب بعد لقراءته — اسأل أولاً أو لخّص المصادر.", "err"); return; }
+    if (!("speechSynthesis" in window)) { kbSetStatus(st, "القراءة الصوتية غير متوفرة في هذا المتصفح.", "err"); return; }
+    try { speechSynthesis.cancel(); } catch(e){}
+    var u = new SpeechSynthesisUtterance(box.textContent);
+    u.lang = "ar-SA"; u.rate = 1;
+    try {
+      var vs = speechSynthesis.getVoices() || [];
+      for (var i = 0; i < vs.length; i++){ if ((vs[i].lang || "").toLowerCase().indexOf("ar") === 0) { u.voice = vs[i]; break; } }
+    } catch(e){}
+    speechSynthesis.speak(u);
+    kbSetStatus(st, "تُقرأ الإجابة الآن بصوت الجهاز…", "ok");
+  });
+  var stopBtn = kb$("kbStopReadBtn");
+  if (stopBtn) stopBtn.addEventListener("click", function(){
+    try { speechSynthesis.cancel(); } catch(e){}
+    kbSetStatus(kb$("kbStatus"), "أُوقفت القراءة.", "");
+  });
+  var jump = kb$("kbJumpBtn");
+  if (jump) jump.addEventListener("click", function(){
+    var sec = kb$("kbSection"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", kbBind);
+else kbBind();
+})();
+</script>
+
+<script>
+/* ================= استوديو الصور (مدمج — مجموعة A، استوديو الفيديو فقط) =================
+   توليد الصور عبر Gemini: نماذج gemini-nano-banana-2.1 ثم gemini-3.1-flash-lite-image،
+   بنفس نمط الملف (ترويسة X-Goog-Api-Key فقط، مفتاح Gemini المحفوظ على الجهاز).
+   التوليد مدفوع ويحتاج فوترة مفعّلة في مشروع Google — التكلفة التقديرية ~$0.0336
+   للصورة الواحدة وتُعرض قبل التوليد. خطأ الفوترة يُظهر حالة معطّلة مفسَّرة ولا
+   يفشل بصمت. OpenAI اختياري معطّل افتراضيًا، موسوم «مدفوع»، لنموذج
+   GPT-Image-2.5 فقط (gpt-image-1 مغلق). المحرر مجاني دون إنترنت ودون مفتاح. */
+(function(){
+"use strict";
+function im$(id){ return document.getElementById(id); }
+function imSetStatus(el, msg, kind){
+  if (!el) return;
+  el.textContent = msg || "";
+  el.className = "status" + (kind === "ok" ? " ok" : kind === "err" ? " err" : "");
+}
+var IMG_MODELS = ["gemini-nano-banana-2.1", "gemini-3.1-flash-lite-image"];
+var IMG_PRICE = 0.0336;
+var imgSessionCount = 0;
+function imGetKey(){
+  var el = im$("gemKey");
+  var k = el ? el.value.trim() : "";
+  if (!k) { try { k = localStorage.getItem("gvs_gem_key") || ""; } catch(e){} }
+  return k;
+}
+function imUpdateCount(){
+  var el = im$("imgCountLine");
+  if (el) el.textContent = "صُوَر مولَّدة هذه الجلسة: " + imgSessionCount +
+    " — التكلفة التقديرية الإجمالية (Gemini): ~$" + (imgSessionCount * IMG_PRICE).toFixed(4);
+}
+function imIsBilling(status, text){
+  var t = String(text || "");
+  return /billing/i.test(t) || /SERVICE_DISABLED/i.test(t) ||
+    /PERMISSION_DENIED/i.test(t) || /API key not valid/i.test(t) && /billing/i.test(t);
+}
+function imShowBilling(msg){
+  var box = im$("imgBillingBox");
+  var tx = im$("imgBillingText");
+  if (tx) tx.textContent = msg;
+  if (box) box.hidden = false;
+}
+function imHideBilling(){
+  var box = im$("imgBillingBox");
+  if (box) box.hidden = true;
+}
+function imGeminiImage(prompt, aspect, baseDataUrl){
+  var key = imGetKey();
+  if (!key) return Promise.reject(new Error("NO_KEY"));
+  var parts = [{ text: prompt + " (نسبة الأبعاد المطلوبة: " + aspect + ")" }];
+  if (baseDataUrl) {
+    var m = /^data:([^;]+);base64,(.*)$/.exec(baseDataUrl || "");
+    if (m) parts.push({ inlineData: { mimeType: m[1], data: m[2] } });
+  }
+  function tryModel(mi){
+    if (mi >= IMG_MODELS.length) return Promise.reject(new Error("ALL_MODELS_FAILED"));
+    var ctrl = new AbortController();
+    var to = setTimeout(function(){ ctrl.abort(); }, 60000);
+    return fetch("https://generativelanguage.googleapis.com/v1beta/models/" + IMG_MODELS[mi] + ":generateContent", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "X-Goog-Api-Key": key },
+      body: JSON.stringify({
+        contents: [{ parts: parts }],
+        generationConfig: { responseModalities: ["TEXT", "IMAGE"] }
+      }),
+      signal: ctrl.signal
+    }).then(function(r){
+      clearTimeout(to);
+      if (!r.ok) {
+        return r.text().then(function(t){
+          var e = new Error("HTTP " + r.status + " " + t.slice(0, 300));
+          e.status = r.status; e.body = t;
+          throw e;
+        });
+      }
+      return r.json();
+    }).then(function(d){
+      var ps = d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts;
+      var img = null, note = "";
+      if (ps) for (var i = 0; i < ps.length; i++){
+        if (ps[i].inlineData && ps[i].inlineData.data) {
+          img = "data:" + (ps[i].inlineData.mimeType || "image/png") + ";base64," + ps[i].inlineData.data;
+        } else if (ps[i].text) note += ps[i].text;
+      }
+      if (!img) throw new Error("NO_IMAGE" + (note ? ": " + note.slice(0, 200) : ""));
+      return { url: img, note: note };
+    }).catch(function(err){
+      clearTimeout(to);
+      if (err && (err.message === "NO_KEY")) throw err;
+      if (err && err.status === 401) throw err;
+      if (err && err.status === 403) throw err;
+      if (err && err.status === 400) throw err;
+      if (err && err.message && err.message.indexOf("NO_IMAGE") === 0) throw err;
+      return tryModel(mi + 1);
+    });
+  }
+  return tryModel(0);
+}
+function imOpenAIImage(prompt, aspect){
+  var key = (im$("imgOaiKey").value || "").trim();
+  if (!key) return Promise.reject(new Error("NO_OAI_KEY"));
+  var sizes = { "1:1": "1024x1024", "9:16": "1024x1536", "16:9": "1536x1024" };
+  var ctrl = new AbortController();
+  var to = setTimeout(function(){ ctrl.abort(); }, 90000);
+  return fetch("https://api.openai.com/v1/images/generations", {
+    method: "POST",
+    headers: { "Content-Type": "application/json", "Authorization": "Bearer " + key },
+    body: JSON.stringify({ model: "gpt-image-2.5", prompt: prompt, size: sizes[aspect] || "1024x1024", n: 1 }),
+    signal: ctrl.signal
+  }).then(function(r){
+    clearTimeout(to);
+    if (!r.ok) return r.text().then(function(t){ var e = new Error("HTTP " + r.status + " " + t.slice(0, 300)); e.status = r.status; throw e; });
+    return r.json();
+  }).then(function(d){
+    var b = d && d.data && d.data[0] && d.data[0].b64_json;
+    if (!b) throw new Error("NO_IMAGE");
+    return { url: "data:image/png;base64," + b, note: "" };
+  }).catch(function(err){ clearTimeout(to); throw err; });
+}
+function imShowResult(url){
+  var box = im$("imgResult"), img = im$("imgResultImg"), dl = im$("imgDownload");
+  if (img) img.src = url;
+  if (dl) dl.href = url;
+  if (box) { box.hidden = false; box.scrollIntoView({ behavior: "smooth", block: "nearest" }); }
+}
+function imReadFileAsDataUrl(file){
+  return new Promise(function(res, rej){
+    var rd = new FileReader();
+    rd.onload = function(){ res(String(rd.result || "")); };
+    rd.onerror = function(){ rej(new Error("READ_FAIL")); };
+    rd.readAsDataURL(file);
+  });
+}
+/* ---------- المحرر المجاني (Canvas دون إنترنت) ---------- */
+var imEdit = { img: null, filter: "none", bright: 100, contrast: 100, blur: 0 };
+function imEditDraw(){
+  var cv = im$("imgEditCanvas"); if (!cv) return;
+  var ctx = cv.getContext("2d");
+  var img = imEdit.img;
+  if (!img) { ctx.clearRect(0, 0, cv.width, cv.height); return; }
+  var f = "";
+  if (imEdit.filter === "gray") f += "grayscale(1) ";
+  if (imEdit.filter === "sepia") f += "sepia(1) ";
+  if (imEdit.filter === "bright") f += "brightness(1.35) ";
+  if (imEdit.filter === "contrast") f += "contrast(1.35) ";
+  if (imEdit.filter === "blur") f += "blur(3px) ";
+  f += "brightness(" + (imEdit.bright / 100) + ") contrast(" + (imEdit.contrast / 100) + ") blur(" + imEdit.blur + "px)";
+  ctx.filter = f;
+  ctx.clearRect(0, 0, cv.width, cv.height);
+  ctx.drawImage(img, 0, 0, cv.width, cv.height);
+  ctx.filter = "none";
+}
+function imEditLoad(file){
+  var st = im$("imgEditStatus");
+  imReadFileAsDataUrl(file).then(function(url){
+    var img = new Image();
+    img.onload = function(){
+      var max = 1600;
+      var w = img.naturalWidth, h = img.naturalHeight;
+      var s = Math.min(1, max / Math.max(w, h));
+      var cv = im$("imgEditCanvas");
+      cv.width = Math.max(1, Math.round(w * s));
+      cv.height = Math.max(1, Math.round(h * s));
+      imEdit.img = img;
+      imEditDraw();
+      imSetStatus(st, "حُمّلت الصورة (" + cv.width + "×" + cv.height + ").", "ok");
+    };
+    img.onerror = function(){ imSetStatus(st, "تعذّرت قراءة الصورة.", "err"); };
+    img.src = url;
+  }).catch(function(){ imSetStatus(st, "تعذّرت قراءة الملف.", "err"); });
+}
+function imEditCrop(ratio){
+  var cv = im$("imgEditCanvas"); if (!cv || !imEdit.img) return;
+  var parts = ratio.split(":");
+  var rw = parseFloat(parts[0]), rh = parseFloat(parts[1]);
+  var target = rw / rh;
+  var w = cv.width, h = cv.height;
+  var nw = w, nh = h;
+  if (w / h > target) nw = Math.round(h * target); else nh = Math.round(w / target);
+  var off = document.createElement("canvas");
+  off.width = nw; off.height = nh;
+  var octx = off.getContext("2d");
+  octx.drawImage(cv, Math.round((w - nw) / 2), Math.round((h - nh) / 2), nw, nh, 0, 0, nw, nh);
+  var img = new Image();
+  img.onload = function(){ cv.width = nw; cv.height = nh; imEdit.img = img; imEditDraw(); };
+  img.src = off.toDataURL("image/png");
+}
+function imEditAddText(){
+  var cv = im$("imgEditCanvas"); if (!cv || !imEdit.img) return;
+  var txt = (im$("imgOverlayText").value || "").trim();
+  if (!txt) { imSetStatus(im$("imgEditStatus"), "اكتب النص أولاً.", "err"); return; }
+  var ctx = cv.getContext("2d");
+  var size = Math.max(20, Math.round(cv.width / 16));
+  ctx.font = "700 " + size + "px Cairo, sans-serif";
+  ctx.textAlign = "center";
+  ctx.shadowColor = "rgba(0,0,0,.8)"; ctx.shadowBlur = 8;
+  ctx.fillStyle = "#ffffff";
+  var lines = txt.split("\n");
+  var y = cv.height - 24 - (lines.length - 1) * (size + 6);
+  for (var i = 0; i < lines.length; i++) ctx.fillText(lines[i], cv.width / 2, y + i * (size + 6));
+  ctx.shadowBlur = 0;
+  imSetStatus(im$("imgEditStatus"), "أُضيف النص إلى الصورة.", "ok");
+}
+function imEditAddShape(){
+  var cv = im$("imgEditCanvas"); if (!cv || !imEdit.img) return;
+  var ctx = cv.getContext("2d");
+  var shape = im$("imgShapeSel").value;
+  var color = im$("imgShapeColor").value || "#b3261e";
+  var cx = cv.width / 2, cy = cv.height / 2, r = Math.min(cv.width, cv.height) / 6;
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = Math.max(4, Math.round(cv.width / 120));
+  if (shape === "rect") ctx.strokeRect(cx - r, cy - r * 0.7, r * 2, r * 1.4);
+  else if (shape === "circle") { ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke(); }
+  else {
+    ctx.beginPath(); ctx.moveTo(cx - r, cy); ctx.lineTo(cx + r, cy); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cx + r, cy); ctx.lineTo(cx + r - r * 0.4, cy - r * 0.25);
+    ctx.lineTo(cx + r - r * 0.4, cy + r * 0.25); ctx.closePath(); ctx.fill();
+  }
+  imSetStatus(im$("imgEditStatus"), "أُضيف الشكل إلى الصورة.", "ok");
+}
+function imBind(){
+  if (!im$("imgSection")) return;
+  var oaiEnable = im$("imgOaiEnable"), oaiKey = im$("imgOaiKey");
+  if (oaiEnable && oaiKey) {
+    oaiEnable.addEventListener("change", function(){
+      oaiKey.disabled = !oaiEnable.checked;
+      if (!oaiEnable.checked) oaiKey.value = "";
+      try { localStorage.removeItem("gvs_img_oai_key"); } catch(e){}
+    });
+    try {
+      var savedOai = localStorage.getItem("gvs_img_oai_key") || "";
+      if (savedOai) { oaiEnable.checked = true; oaiKey.disabled = false; oaiKey.value = savedOai; }
+    } catch(e){}
+    oaiKey.addEventListener("change", function(){
+      try {
+        if (oaiKey.value.trim()) localStorage.setItem("gvs_img_oai_key", oaiKey.value.trim());
+        else localStorage.removeItem("gvs_img_oai_key");
+      } catch(e){}
+    });
+  }
+  var genBtn = im$("imgGenBtn");
+  if (genBtn) genBtn.addEventListener("click", function(){
+    var st = im$("imgStatus");
+    var prompt = (im$("imgPrompt").value || "").trim();
+    if (!prompt) { imSetStatus(st, "اكتب وصف الصورة أولاً.", "err"); return; }
+    var provider = im$("imgProvider").value;
+    var aspect = im$("imgAspect").value;
+    imHideBilling();
+    var baseFile = im$("imgBaseFile").files && im$("imgBaseFile").files[0];
+    var basePromise = baseFile ? imReadFileAsDataUrl(baseFile) : Promise.resolve(null);
+    if (provider === "gemini") {
+      if (!imGetKey()) { imSetStatus(st, "أدخل مفتاح Gemini في قسم الإعدادات أولاً ثم احفظه على الجهاز.", "err"); return; }
+      imSetStatus(st, "جارٍ توليد الصورة عبر Gemini… (التكلفة التقديرية ~$0.0336)", "");
+    } else {
+      if (!oaiEnable.checked || !(oaiKey.value || "").trim()) {
+        imSetStatus(st, "فعّل OpenAI أولاً وأدخل مفتاحك (مدفوع) — الخيار معطّل افتراضيًا.", "err"); return;
+      }
+      imSetStatus(st, "جارٍ توليد الصورة عبر OpenAI ‏GPT-Image-2.5‏ (مدفوع حسب أسعار حسابك)…", "");
+    }
+    genBtn.disabled = true;
+    basePromise.then(function(baseUrl){
+      return provider === "gemini"
+        ? imGeminiImage(prompt, aspect, baseUrl)
+        : imOpenAIImage(prompt, aspect);
+    }).then(function(res){
+      genBtn.disabled = false;
+      imShowResult(res.url);
+      if (provider === "gemini") {
+        imgSessionCount++;
+        imUpdateCount();
+        imSetStatus(st, "تم توليد الصورة ✓ — التكلفة التقديرية لهذا التوليد ~$0.0336.", "ok");
+      } else {
+        imSetStatus(st, "تم توليد الصورة ✓ عبر OpenAI (مدفوع حسب أسعار حسابك).", "ok");
+      }
+    }).catch(function(err){
+      genBtn.disabled = false;
+      var msg = (err && err.message) || "";
+      if (msg === "NO_KEY") { imSetStatus(st, "أدخل مفتاح Gemini في قسم الإعدادات أولاً ثم احفظه على الجهاز.", "err"); return; }
+      if (msg === "NO_OAI_KEY") { imSetStatus(st, "أدخل مفتاح OpenAI (مدفوع) أولاً.", "err"); return; }
+      if (err && err.name === "AbortError") { imSetStatus(st, "انتهت المهلة — تحقق من الاتصال ثم أعد المحاولة.", "err"); return; }
+      if (err && (err.status === 400 || err.status === 403)) {
+        if (provider === "gemini" && imIsBilling(err.status, err.body || msg)) {
+          imShowBilling("رفضت Google الطلب (HTTP " + err.status + ") — السبب المرجح: الفوترة غير مفعّلة في مشروع Google، أو واجهة Gemini API غير مفعّلة للمشروع.");
+          imSetStatus(st, "التوليد متوقف: فعّل الفوترة ثم أعد المحاولة.", "err");
+          return;
+        }
+        if (err.status === 401) { imSetStatus(st, "المفتاح مرفوض — تحقق من المفتاح ثم أعد المحاولة.", "err"); return; }
+        if (err.status === 403) { imSetStatus(st, "رفض المزوّد الطلب (HTTP 403) — تحقق من المفتاح وصلاحياته.", "err"); return; }
+      }
+      if (err && err.status === 429) { imSetStatus(st, "تجاوزت حد الاستخدام المسموح (429) — انتظر قليلاً ثم أعد المحاولة.", "err"); return; }
+      if (msg.indexOf("NO_IMAGE") === 0) { imSetStatus(st, "لم يُرجع النموذج صورة — جرّب وصفًا آخر.", "err"); return; }
+      imSetStatus(st, "تعذّر التوليد (" + msg.slice(0, 120) + ") — تحقق من المفتاح والاتصال ثم أعد المحاولة.", "err");
+    });
+  });
+  var editFile = im$("imgEditFile");
+  if (editFile) editFile.addEventListener("change", function(){
+    if (editFile.files && editFile.files[0]) imEditLoad(editFile.files[0]);
+    editFile.value = "";
+  });
+  var fbtns = document.querySelectorAll("[data-imgfilter]");
+  for (var i = 0; i < fbtns.length; i++) {
+    fbtns[i].addEventListener("click", function(){
+      if (!imEdit.img) { imSetStatus(im$("imgEditStatus"), "ارفع صورة أولاً.", "err"); return; }
+      imEdit.filter = this.getAttribute("data-imgfilter");
+      imEditDraw();
+      imSetStatus(im$("imgEditStatus"), "طُبّق الفلتر.", "ok");
+    });
+  }
+  var cbtns = document.querySelectorAll("[data-imgcrop]");
+  for (var j = 0; j < cbtns.length; j++) {
+    cbtns[j].addEventListener("click", function(){
+      if (!imEdit.img) { imSetStatus(im$("imgEditStatus"), "ارفع صورة أولاً.", "err"); return; }
+      imEditCrop(this.getAttribute("data-imgcrop"));
+      imSetStatus(im$("imgEditStatus"), "تم القص بنسبة " + this.getAttribute("data-imgcrop") + ".", "ok");
+    });
+  }
+  var addText = im$("imgAddTextBtn");
+  if (addText) addText.addEventListener("click", imEditAddText);
+  var addShape = im$("imgAddShapeBtn");
+  if (addShape) addShape.addEventListener("click", imEditAddShape);
+  var dlBtn = im$("imgDownloadPngBtn");
+  if (dlBtn) dlBtn.addEventListener("click", function(){
+    var cv = im$("imgEditCanvas");
+    if (!cv || !imEdit.img) { imSetStatus(im$("imgEditStatus"), "ارفع صورة أولاً.", "err"); return; }
+    var a = document.createElement("a");
+    a.href = cv.toDataURL("image/png");
+    a.download = "صورة-محررة.png";
+    document.body.appendChild(a); a.click(); a.remove();
+    imSetStatus(im$("imgEditStatus"), "نُزّلت الصورة (PNG).", "ok");
+  });
+  var jump = im$("imgJumpBtn");
+  if (jump) jump.addEventListener("click", function(){
+    var sec = im$("imgSection"); if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+}
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", imBind);
+else imBind();
+})();
+</script>
+
 </body>
 </html>
